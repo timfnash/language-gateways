@@ -1,0 +1,424 @@
+[
+  {
+    "letter": "ا",
+    "name": "Alif",
+    "isolated": "ا",
+    "initial": "ا",
+    "medial": "ـا",
+    "final": "ـا",
+    "connects_forward": false,
+    "example": "أب",
+    "example_gloss": "father",
+    "sound_variants": [
+      "a",
+      "aa"
+    ]
+  },
+  {
+    "letter": "ب",
+    "name": "Ba",
+    "isolated": "ب",
+    "initial": "بـ",
+    "medial": "ـبـ",
+    "final": "ـب",
+    "connects_forward": true,
+    "example": "باب",
+    "example_gloss": "door",
+    "sound_variants": [
+      "b"
+    ]
+  },
+  {
+    "letter": "ت",
+    "name": "Ta",
+    "isolated": "ت",
+    "initial": "تـ",
+    "medial": "ـتـ",
+    "final": "ـت",
+    "connects_forward": true,
+    "example": "تفاح",
+    "example_gloss": "apple",
+    "sound_variants": [
+      "t"
+    ]
+  },
+  {
+    "letter": "ث",
+    "name": "Tha",
+    "isolated": "ث",
+    "initial": "ثـ",
+    "medial": "ـثـ",
+    "final": "ـث",
+    "connects_forward": true,
+    "example": "ثعلب",
+    "example_gloss": "fox",
+    "sound_variants": [
+      "th"
+    ]
+  },
+  {
+    "letter": "ج",
+    "name": "Jim",
+    "isolated": "ج",
+    "initial": "جـ",
+    "medial": "ـجـ",
+    "final": "ـج",
+    "connects_forward": true,
+    "example": "جبل",
+    "example_gloss": "mountain",
+    "sound_variants": [
+      "j"
+    ]
+  },
+  {
+    "letter": "ح",
+    "name": "Ha (heavy)",
+    "isolated": "ح",
+    "initial": "حـ",
+    "medial": "ـحـ",
+    "final": "ـح",
+    "connects_forward": true,
+    "example": "حديقة",
+    "example_gloss": "garden",
+    "sound_variants": [
+      "h",
+      "7"
+    ]
+  },
+  {
+    "letter": "خ",
+    "name": "Kha",
+    "isolated": "خ",
+    "initial": "خـ",
+    "medial": "ـخـ",
+    "final": "ـخ",
+    "connects_forward": true,
+    "example": "خبز",
+    "example_gloss": "bread",
+    "sound_variants": [
+      "kh",
+      "5"
+    ]
+  },
+  {
+    "letter": "د",
+    "name": "Dal",
+    "isolated": "د",
+    "initial": "د",
+    "medial": "ـد",
+    "final": "ـد",
+    "connects_forward": false,
+    "example": "درس",
+    "example_gloss": "lesson",
+    "sound_variants": [
+      "d"
+    ]
+  },
+  {
+    "letter": "ذ",
+    "name": "Dhal",
+    "isolated": "ذ",
+    "initial": "ذ",
+    "medial": "ـذ",
+    "final": "ـذ",
+    "connects_forward": false,
+    "example": "ذهب",
+    "example_gloss": "gold / he went",
+    "sound_variants": [
+      "dh",
+      "th"
+    ]
+  },
+  {
+    "letter": "ر",
+    "name": "Ra",
+    "isolated": "ر",
+    "initial": "ر",
+    "medial": "ـر",
+    "final": "ـر",
+    "connects_forward": false,
+    "example": "رجل",
+    "example_gloss": "man",
+    "sound_variants": [
+      "r"
+    ]
+  },
+  {
+    "letter": "ز",
+    "name": "Zay",
+    "isolated": "ز",
+    "initial": "ز",
+    "medial": "ـز",
+    "final": "ـز",
+    "connects_forward": false,
+    "example": "زهرة",
+    "example_gloss": "flower",
+    "sound_variants": [
+      "z"
+    ]
+  },
+  {
+    "letter": "س",
+    "name": "Sin",
+    "isolated": "س",
+    "initial": "سـ",
+    "medial": "ـسـ",
+    "final": "ـس",
+    "connects_forward": true,
+    "example": "سمك",
+    "example_gloss": "fish",
+    "sound_variants": [
+      "s"
+    ]
+  },
+  {
+    "letter": "ش",
+    "name": "Shin",
+    "isolated": "ش",
+    "initial": "شـ",
+    "medial": "ـشـ",
+    "final": "ـش",
+    "connects_forward": true,
+    "example": "شمس",
+    "example_gloss": "sun",
+    "sound_variants": [
+      "sh"
+    ]
+  },
+  {
+    "letter": "ص",
+    "name": "Sad",
+    "isolated": "ص",
+    "initial": "صـ",
+    "medial": "ـصـ",
+    "final": "ـص",
+    "connects_forward": true,
+    "example": "صباح",
+    "example_gloss": "morning",
+    "sound_variants": [
+      "s",
+      "9"
+    ]
+  },
+  {
+    "letter": "ض",
+    "name": "Dad",
+    "isolated": "ض",
+    "initial": "ضـ",
+    "medial": "ـضـ",
+    "final": "ـض",
+    "connects_forward": true,
+    "example": "ضوء",
+    "example_gloss": "light",
+    "sound_variants": [
+      "d"
+    ]
+  },
+  {
+    "letter": "ط",
+    "name": "Ta (heavy)",
+    "isolated": "ط",
+    "initial": "طـ",
+    "medial": "ـطـ",
+    "final": "ـط",
+    "connects_forward": true,
+    "example": "طاولة",
+    "example_gloss": "table",
+    "sound_variants": [
+      "t",
+      "6"
+    ]
+  },
+  {
+    "letter": "ظ",
+    "name": "Za (heavy)",
+    "isolated": "ظ",
+    "initial": "ظـ",
+    "medial": "ـظـ",
+    "final": "ـظ",
+    "connects_forward": true,
+    "example": "ظهر",
+    "example_gloss": "noon / back",
+    "sound_variants": [
+      "z",
+      "dh"
+    ]
+  },
+  {
+    "letter": "ع",
+    "name": "Ayn",
+    "isolated": "ع",
+    "initial": "عـ",
+    "medial": "ـعـ",
+    "final": "ـع",
+    "connects_forward": true,
+    "example": "عين",
+    "example_gloss": "eye",
+    "sound_variants": [
+      "a",
+      "3"
+    ]
+  },
+  {
+    "letter": "غ",
+    "name": "Ghayn",
+    "isolated": "غ",
+    "initial": "غـ",
+    "medial": "ـغـ",
+    "final": "ـغ",
+    "connects_forward": true,
+    "example": "غرفة",
+    "example_gloss": "room",
+    "sound_variants": [
+      "gh"
+    ]
+  },
+  {
+    "letter": "ف",
+    "name": "Fa",
+    "isolated": "ف",
+    "initial": "فـ",
+    "medial": "ـفـ",
+    "final": "ـف",
+    "connects_forward": true,
+    "example": "فيل",
+    "example_gloss": "elephant",
+    "sound_variants": [
+      "f"
+    ]
+  },
+  {
+    "letter": "ق",
+    "name": "Qaf",
+    "isolated": "ق",
+    "initial": "قـ",
+    "medial": "ـقـ",
+    "final": "ـق",
+    "connects_forward": true,
+    "example": "قلم",
+    "example_gloss": "pen",
+    "sound_variants": [
+      "q",
+      "k",
+      "8"
+    ]
+  },
+  {
+    "letter": "ك",
+    "name": "Kaf",
+    "isolated": "ك",
+    "initial": "كـ",
+    "medial": "ـكـ",
+    "final": "ـك",
+    "connects_forward": true,
+    "example": "كتاب",
+    "example_gloss": "book",
+    "sound_variants": [
+      "k"
+    ]
+  },
+  {
+    "letter": "ل",
+    "name": "Lam",
+    "isolated": "ل",
+    "initial": "لـ",
+    "medial": "ـلـ",
+    "final": "ـل",
+    "connects_forward": true,
+    "example": "ليل",
+    "example_gloss": "night",
+    "sound_variants": [
+      "l"
+    ]
+  },
+  {
+    "letter": "م",
+    "name": "Mim",
+    "isolated": "م",
+    "initial": "مـ",
+    "medial": "ـمـ",
+    "final": "ـم",
+    "connects_forward": true,
+    "example": "مدرسة",
+    "example_gloss": "school",
+    "sound_variants": [
+      "m"
+    ]
+  },
+  {
+    "letter": "ن",
+    "name": "Nun",
+    "isolated": "ن",
+    "initial": "نـ",
+    "medial": "ـنـ",
+    "final": "ـن",
+    "connects_forward": true,
+    "example": "نهر",
+    "example_gloss": "river",
+    "sound_variants": [
+      "n"
+    ]
+  },
+  {
+    "letter": "ه",
+    "name": "Ha (light)",
+    "isolated": "ه",
+    "initial": "هـ",
+    "medial": "ـهـ",
+    "final": "ـه",
+    "connects_forward": true,
+    "example": "هواء",
+    "example_gloss": "air",
+    "sound_variants": [
+      "h"
+    ]
+  },
+  {
+    "letter": "و",
+    "name": "Waw",
+    "isolated": "و",
+    "initial": "و",
+    "medial": "ـو",
+    "final": "ـو",
+    "connects_forward": false,
+    "example": "ورد",
+    "example_gloss": "roses",
+    "sound_variants": [
+      "oo",
+      "w",
+      "u",
+      "o"
+    ]
+  },
+  {
+    "letter": "ي",
+    "name": "Ya",
+    "isolated": "ي",
+    "initial": "يـ",
+    "medial": "ـيـ",
+    "final": "ـي",
+    "connects_forward": true,
+    "example": "يد",
+    "example_gloss": "hand",
+    "sound_variants": [
+      "ee",
+      "y",
+      "i"
+    ]
+  },
+  {
+    "letter": "ء",
+    "name": "Hamza",
+    "isolated": "ء",
+    "initial": "ء",
+    "medial": "ء",
+    "final": "ء",
+    "connects_forward": false,
+    "example": "شيء",
+    "example_gloss": "thing",
+    "sound_variants": [
+      "ʔ",
+      "'"
+    ]
+  }
+]

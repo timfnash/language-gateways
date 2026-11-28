@@ -1,0 +1,10 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+*.db
+*.db-*
+*.sqlite*
+*.dump
+*.sql.gz
+!site/data/word-morphology.db

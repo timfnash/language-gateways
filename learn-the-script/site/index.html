@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#49016f">
+  <title>Learn the Script</title>
+  <link rel="icon" type="image/png" href="lg-words-light.png?v=1">
+  <link rel="apple-touch-icon" href="lg-words-light.png?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="learn-script.css?v=62">
+  <link rel="stylesheet" href="introduction.css?v=16">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-chrome">
+      <header class="topbar">
+        <details id="reader-menu" class="reader-menu">
+          <summary aria-label="Open menu"><span class="hamburger-icon" aria-hidden="true"></span></summary>
+          <div class="reader-menu-panel">
+            <a href="https://languagegateways.com" target="_blank" rel="noopener noreferrer"><img src="lg-words-light.png" alt="Language Gateways" width="58" height="58"></a>
+            <button id="menu-orientation" type="button">Orientation</button>
+            <button id="menu-script" type="button">Pick a script</button>
+            <a href="mailto:feedback@languagegateways.com">Feedback</a>
+            <button id="menu-account" type="button">Sign in</button>
+          </div>
+        </details>
+        <div class="topbar-actions">
+          <button id="restart-tour" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+          <button id="account-button" class="account-button" type="button" aria-haspopup="dialog">
+            <img id="account-avatar" alt="" referrerpolicy="no-referrer" hidden>
+            <span id="account-label">Sign In</span>
+          </button>
+        </div>
+
+        <div id="reader-toolbar" class="letter-header">
+          <button class="stat-disc rank-disc" id="rank-info-button" type="button"
+            aria-label="Show rank information">
+            <strong id="letter-rank">1</strong>
+            <small id="letter-rank-total">/ 29</small>
+          </button>
+
+          <button id="letter-info-button" class="letter-info-button" type="button"
+            aria-label="Show letter information">
+            <strong id="current-letter" class="current-letter"></strong>
+          </button>
+
+          <button class="stat-disc coverage-disc" id="coverage-info-button" type="button"
+            aria-label="Show cumulative corpus coverage information">
+            <strong id="letter-cumulative">0</strong>
+            <small>%</small>
+          </button>
+        </div>
+
+        <button id="alphabet-button" class="header-chart-button" type="button"
+          aria-label="Open letters chart" title="Open letters chart">
+          <span class="chart-grid-icon" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </button>
+      </header>
+      <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb" hidden>
+        <ol id="breadcrumb-list"></ol>
+        <div id="reader-level-selector" class="reader-level-selector" aria-label="Learning level" hidden>
+          <span>LEVEL:</span>
+          <button type="button" data-reader-level="letter">Letter</button><b aria-hidden="true">|</b>
+          <button type="button" data-reader-level="root" disabled>Root</button><b data-root-separator aria-hidden="true">|</b>
+          <button type="button" data-reader-level="lemma">Lemma</button><b aria-hidden="true">|</b>
+          <button type="button" data-reader-level="word">Word</button>
+        </div>
+      </nav>
+      <p id="reader-coverage-note" class="reader-coverage-note"></p>
+    </div>
+
+    <main>
+      <section id="script-view" class="view active" aria-labelledby="script-heading">
+        <div id="orientation-page" class="orientation-page">
+          <div class="orientation-card">
+            <img class="orientation-logo" src="lg-words-light.png" alt="Language Gateways">
+            <h1 id="orientation-heading">DON’T BE AFRAID!</h1>
+            <h2 id="orientation-subheading">OUR TRUE RACE IS HUMAN</h2>
+            <p id="orientation-credit" class="orientation-credit">After H. G. Wells (1866–1946)</p>
+            <p id="orientation-copy">Different languages are just different ways that people like us have developed to navigate the world we share. Let’s not turn away from these different perspectives; let’s learn from them.</p>
+            <button id="orientation-start" type="button" aria-label="Next orientation screen"><span aria-hidden="true">→</span></button>
+            <div id="orientation-dots" class="orientation-dots" aria-label="Orientation progress"></div>
+          </div>
+          <div class="orientation-footer">
+            <p>2025–26 © Zipf Ltd. All rights reserved.</p>
+            <p>Zipf Ltd is registered in Jersey (Channel Islands). Company No. 165908.<br>Registered Office: 19 Commercial Buildings, St Helier, Jersey JE1 1BU</p>
+            <p><a href="privacy.html">Privacy Policy</a> <span aria-hidden="true">|</span> <span>Terms of Service (coming soon)</span></p>
+          </div>
+        </div>
+        <div id="script-picker-page" class="start-page script-page" hidden>
+          <div class="start-heading">
+            <span class="kicker">Start turning barriers into gateways</span>
+            <h1 id="script-heading">Pick a script</h1>
+            <p>Learn a different writing system from a text of your choice.</p>
+          </div>
+          <div class="start-card script-card">
+            <p class="step-label"><span>1</span> Pick a script</p>
+            <div id="language-list" class="language-list" role="list"></div>
+            <p id="language-message" class="home-message" role="status" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="text-view" class="view" aria-labelledby="selection-heading">
+        <div class="selection-page">
+          <div class="selection-intro">
+            <span class="kicker">Choose what you want to read</span>
+            <h1 id="selection-heading">Pick a text</h1>
+            <p id="selection-description"></p>
+          </div>
+
+          <div id="arabic-picker" class="selection-card" hidden>
+            <p class="step-label"><span>2</span> Pick a text</p>
+            <div class="divider compact"><span>Select</span></div>
+            <label class="field-label" for="corpus-select">Corpus</label>
+            <select id="corpus-select" class="start-select"></select>
+            <label class="field-label field-label-spaced" for="text-select">Text</label>
+            <select id="text-select" class="start-select">
+              <option value="">Choose from the reading list</option>
+            </select>
+            <div class="divider"><span>Or paste your own</span></div>
+            <label class="sr-only" for="paste-input">Paste your own text</label>
+            <textarea id="paste-input" class="start-textarea" dir="rtl" lang="ar"
+              maxlength="20000" placeholder="ألصق نصاً عربياً هنا..."></textarea>
+            <div id="paste-account-prompt" class="paste-account-prompt" hidden>
+              <span>Sign in to save this text and use it on another device.</span>
+              <button id="paste-sign-in" type="button">Sign in with Google</button>
+            </div>
+            <label id="save-pasted-row" class="save-pasted-row" hidden>
+              <input id="save-pasted-text" type="checkbox" checked>
+              <span>Save to <strong>My pasted texts</strong></span>
+            </label>
+            <div id="paste-metadata" class="paste-metadata" hidden>
+              <label class="field-label" for="paste-title">Title</label>
+              <input id="paste-title" class="start-input" maxlength="120" autocomplete="off"
+                placeholder="A name you will recognise">
+              <label class="field-label field-label-spaced" for="paste-source-url">Source URL</label>
+              <input id="paste-source-url" class="start-input" type="url" maxlength="2000"
+                inputmode="url" autocomplete="url" placeholder="https://example.com/article">
+              <label class="field-label field-label-spaced" for="paste-source-note">Or source note</label>
+              <textarea id="paste-source-note" class="source-note" maxlength="1000"
+                placeholder="Where this text came from, or permission/context notes"></textarea>
+              <small>Add at least a source URL or a source note.</small>
+            </div>
+            <p id="home-message" class="home-message" role="status" hidden></p>
+            <button id="find-letters" class="primary-button" type="button">
+              Find letters <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div id="scripture-picker" class="selection-card scripture-card" hidden>
+            <p class="step-label"><span>2</span> Pick a text</p>
+            <div class="divider compact"><span>Select</span></div>
+            <div class="book-chapter-picker">
+              <div class="book-column">
+                <p class="field-label">Book</p>
+                <div id="book-list" class="book-list" role="listbox" aria-label="Book"></div>
+              </div>
+              <div class="chapter-column">
+                <p class="field-label">Chapter</p>
+                <p id="chapter-prompt" class="chapter-prompt">Choose a book to see its chapters.</p>
+                <div id="chapter-list" class="chapter-list" role="listbox" aria-label="Chapter"></div>
+              </div>
+            </div>
+            <p id="scripture-message" class="home-message" role="status" hidden></p>
+            <button hidden id="open-chapter" class="primary-button" type="button" disabled>
+              Find letters <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="read-view" class="view" aria-label="Letter reader">
+        <div class="reader-shell">
+          <div id="reader-empty" class="reader-empty" hidden>
+            <h2>No letters found</h2>
+            <p>Choose a text containing letters from the selected alphabet.</p>
+            <button class="primary-button" type="button" data-go-text>Choose a text</button>
+          </div>
+
+          <article id="letter-reader" class="letter-reader" hidden>
+            <div id="lesson-instruction-row" class="lesson-instruction-row" hidden>
+              <div id="lesson-feedback-inline" class="lesson-feedback" role="status" hidden></div>
+            </div>
+            <div id="passage-text" class="passage-text"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="lesson-view" class="view" aria-label="Letter recognition lesson"></section>
+    </main>
+
+    <div id="lesson-progress-dock" class="lesson-progress-dock" hidden>
+      <div id="word-translation" class="word-translation-bar" hidden></div>
+      <div id="lesson-remaining" role="status" hidden></div>
+      <div id="lesson-progress-track" class="lesson-progress-track" role="navigation" aria-label="Lesson sections"></div>
+    </div>
+
+    <footer id="site-footer" class="site-footer">
+      <div id="form-info-bar" class="form-info-bar" role="status" hidden>
+        <button id="letter-back" class="occurrence-nav" type="button" aria-label="Previous occurrence"><span aria-hidden="true">←</span></button>
+        <span id="form-info-text"></span>
+        <button id="letter-next" class="occurrence-nav" type="button" aria-label="Next occurrence"><span aria-hidden="true">→</span></button>
+      </div>
+      <div id="reader-footer" class="letter-footer">
+        <div class="forms-wrap">
+          <strong class="footer-title">FILTER BY FORM</strong>
+          <div id="letter-forms" class="letter-forms"></div>
+        </div>
+        <button id="start-lesson" class="footer-lesson-button" type="button">
+          <span id="start-lesson-status" class="lesson-status-mark" aria-hidden="true"></span>
+          <span id="start-lesson-verb">Learn</span>
+        </button>
+        <div id="reader-case-control" class="reader-case-control" hidden>
+          <strong class="footer-title">TEXT CASE</strong>
+          <div class="footer-case-buttons" aria-label="Text case">
+            <button type="button" data-reader-case="lowercase">α <span>Lowercase</span></button>
+            <button type="button" data-reader-case="uppercase">Α <span>Uppercase</span></button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="lesson-overlay" class="lesson-overlay" hidden>
+    <div id="lesson-app" class="lesson-app" aria-live="polite"></div>
+  </div>
+
+  <div id="alphabet-modal" class="alphabet-overlay learning-records-page" hidden>
+    <section class="alphabet-panel" role="region" aria-labelledby="alphabet-heading">
+      <div class="alphabet-panel-head">
+        <button id="letter-page-back" class="letter-page-back" type="button" data-letter-back hidden>← Letters</button>
+        <div>
+          <span id="alphabet-kicker" class="kicker">Overview</span>
+          <h2 id="alphabet-heading" tabindex="-1">Your Progress</h2>
+        </div>
+        <button id="alphabet-close" class="round-close" type="button" aria-label="Back to the text">×</button>
+      </div>
+
+      <div id="alphabet-overview">
+      <div id="level-progress-rings" class="level-progress-rings"></div>
+      <p id="progress-record-description" class="chart-progress" hidden></p>
+      <div id="letters-record">
+      <p id="chart-progress" class="chart-progress">Colour key: <span class="chart-progress-focus">Gold (Current)</span>; <span class="chart-progress-learned">Black (Learned)</span>; <span class="chart-progress-remainder">Grey (Yet to learn)</span></p>
+      <div class="alphabet-controls">
+        <div class="segmented-control" aria-label="Letter order">
+          <button type="button" data-chart-sort="frequency">1-9 <span>Frequency Order</span></button>
+          <button type="button" data-chart-sort="alphabetical">A-Z <span>Alphabetical Order</span></button>
+        </div>
+      </div>
+
+      <div id="alphabet-grid" class="alphabet-grid" role="list"></div>
+      <div id="chart-case-control" class="segmented-control case-control" aria-label="Letter case" hidden>
+        <button type="button" data-chart-case="lowercase">α <span>Lowercase</span></button>
+        <button type="button" data-chart-case="uppercase">Α <span>Uppercase</span></button>
+      </div>
+      </div>
+      <div id="words-record" hidden>
+        <div class="words-record-controls">
+          <div class="segmented-control" aria-label="Word order">
+            <button type="button" data-word-sort="frequency">1-9 <span>Frequency</span></button>
+            <button type="button" data-word-sort="alphabetical">A-Z <span>Alphabetical</span></button>
+          </div>
+          <div class="segmented-control" aria-label="Word filter">
+            <button type="button" data-word-filter="learned">Learned</button>
+            <button type="button" data-word-filter="unlocked">Unlocked</button>
+            <button type="button" data-word-filter="all">All</button>
+          </div>
+        </div>
+        <p id="words-record-summary" class="chart-progress"></p>
+        <div id="words-record-list" class="words-record-list"></div>
+      </div>
+      <div id="lemmas-record" hidden>
+        <div class="words-record-controls">
+          <div class="segmented-control" aria-label="Lemma order">
+            <button type="button" data-lemma-sort="frequency">1-9 <span>Frequency</span></button>
+            <button type="button" data-lemma-sort="alphabetical">A-Z <span>Alphabetical</span></button>
+          </div>
+          <div class="segmented-control" aria-label="Lemma filter">
+            <button type="button" data-lemma-filter="learned">Learned</button>
+            <button type="button" data-lemma-filter="unlocked">Unlocked</button>
+            <button type="button" data-lemma-filter="all">All</button>
+          </div>
+        </div>
+        <p id="lemmas-record-summary" class="chart-progress"></p>
+        <div id="lemmas-record-list" class="words-record-list"></div>
+      </div>
+      </div>
+      <div id="letter-page" class="letter-page" hidden></div>
+    </section>
+  </div>
+
+  <div id="info-modal" class="modal-overlay" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="info-heading">
+      <p id="info-heading" class="modal-heading"></p>
+      <div id="info-content" class="modal-content"></div>
+      <button id="info-close" class="primary-button modal-close" type="button">Close</button>
+    </div>
+  </div>
+
+  <div id="account-modal" class="modal-overlay account-overlay" hidden>
+    <section class="modal-box account-panel" role="dialog" aria-modal="true" aria-labelledby="account-heading">
+      <div class="account-panel-head">
+        <div>
+          <span class="kicker">Your learning</span>
+          <h2 id="account-heading">Profile</h2>
+        </div>
+        <button id="account-close" class="round-close" type="button" aria-label="Close profile">×</button>
+      </div>
+
+      <div id="signed-out-panel">
+        <p>Sign in to keep track of your progress over multiple visits.</p>
+
+        <a id="google-sign-in" class="google-sign-in" href="/auth/google">
+          <span aria-hidden="true">G</span> Continue with Google
+        </a>
+        <p id="auth-config-message" class="account-note" hidden></p>
+        <div class="auth-divider"><span>or use email</span></div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button id="show-password-login" class="active" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button id="show-password-register" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="password-login-form" class="credential-form">
+          <label class="field-label" for="login-identifier">Email or username</label>
+          <input id="login-identifier" class="start-input" type="text" maxlength="254" autocomplete="username" required>
+          <label class="field-label" for="login-password">Password</label>
+          <input id="login-password" class="start-input" type="password" maxlength="128" autocomplete="current-password" required>
+          <button class="primary-button" type="submit">Sign in</button>
+        </form>
+
+        <form id="password-register-form" class="credential-form" hidden>
+          <label class="field-label" for="register-email">Email</label>
+          <input id="register-email" class="start-input" type="email" maxlength="254" autocomplete="email" required>
+          <label class="field-label" for="register-password">Password</label>
+          <input id="register-password" class="start-input" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+          <small>Use at least 12 characters. A memorable passphrase works well.</small>
+          <label class="field-label" for="register-password-confirm">Confirm password</label>
+          <input id="register-password-confirm" class="start-input" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+          <button class="primary-button" type="submit">Create account</button>
+        </form>
+
+        <p id="auth-message" class="profile-message" role="status" hidden></p>
+        <p class="account-note">By continuing, you agree that ZIPF LTD may process your account data as described in the <a href="privacy.html">Privacy Policy</a>.</p>
+      </div>
+
+      <div id="signed-in-panel" hidden>
+        <form id="profile-form">
+          <div class="profile-identity">
+            <img id="profile-avatar" alt="" referrerpolicy="no-referrer" hidden>
+            <div><strong id="profile-email"></strong><small id="profile-auth-method">Account</small>
+              <a id="shared-account-link" hidden>Manage Google sign-in</a></div>
+          </div>
+          <label class="field-label" for="profile-name">Display name</label>
+          <input id="profile-name" class="start-input" maxlength="100" autocomplete="name" required>
+          <label class="profile-toggle">
+            <input id="profile-auto-skip" type="checkbox">
+            <span><strong>Automatically skip completed letters</strong><small>You can still review them from the letters chart.</small></span>
+          </label>
+          <p id="profile-message" class="profile-message" role="status" hidden></p>
+          <button class="primary-button profile-save" type="submit">Save profile</button>
+        </form>
+
+        <section class="saved-text-manager" aria-labelledby="saved-text-heading">
+          <div class="saved-text-head">
+            <h3 id="saved-text-heading">My pasted texts</h3>
+            <span id="saved-text-count"></span>
+          </div>
+          <div id="saved-text-list" class="saved-text-list"></div>
+        </section>
+
+        <div class="account-data-actions">
+          <a href="/api/me/export" download>Download my data</a>
+          <button id="sign-out" type="button">Sign out</button>
+          <button id="delete-account" class="danger-link" type="button">Delete account and data</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="feedback-modal" class="modal-overlay feedback-overlay" hidden>
+    <section class="modal-box feedback-panel" role="dialog" aria-modal="true" aria-labelledby="feedback-heading" aria-describedby="feedback-description">
+      <div class="account-panel-head">
+        <div><span class="kicker">Help us improve</span><h2 id="feedback-heading">How is it going?</h2></div>
+        <button id="feedback-close" class="round-close" type="button" aria-label="Close feedback">×</button>
+      </div>
+      <p id="feedback-description">You’ve spent a little time exploring. What’s working well, and what could be better?</p>
+      <form id="feedback-form">
+        <label class="field-label" for="feedback-message">Your feedback</label>
+        <textarea id="feedback-message" class="start-textarea" maxlength="1000" rows="5" required placeholder="Tell us what you think…"></textarea>
+        <p class="account-note">This opens a draft in your email app addressed to feedback@languagegateways.com. You choose when to send it.</p>
+        <p id="feedback-status" class="account-note" role="status" hidden></p>
+        <div class="feedback-actions">
+          <button id="feedback-later" type="button">Not now</button>
+          <button id="feedback-submit" class="primary-button" type="submit" disabled>Open email draft <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Legacy guide shell retained for saved sessions and automated compatibility; there is no user entry point. -->
+  <div id="coach-overlay" class="coach-overlay" hidden></div>
+  <section id="coach-card" class="coach-card" role="dialog" aria-labelledby="coach-title" hidden>
+    <button id="coach-close" class="coach-close" type="button" aria-label="Close guide">×</button>
+    <span class="coach-kicker">Guide</span>
+    <h2 id="coach-title"></h2>
+    <div class="coach-actions">
+      <div id="coach-dots" class="coach-dots" role="group" aria-label="Guide steps"></div>
+      <button id="coach-next" class="coach-next" type="button">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <script src="activity.js?v=2"></script>
+  <script src="introduction.js?v=13"></script>
+  <script src="learn-script.js?v=65"></script>
+</body>
+</html>

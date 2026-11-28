@@ -1,0 +1,1120 @@
+{
+  "version": 1,
+  "sources": {
+    "greek-alphabet": {
+      "title": "Ell-AlphabitosUpload.ogg",
+      "speaker": "CuteHappyBrute",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ell-AlphabitosUpload.ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Ell-AlphabitosUpload.ogg",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "sha256": "48d1e29e7d3f065daacdbcab6012d7b9acd54bc476219b4952658456f35c60be",
+      "original": "pipeline/audio_sources/greek-alphabet.ogg",
+      "note": "Human recitation of the Modern Greek alphabet. Noise removal and EQ by RoB in upstream revision; excerpts converted to mono MP3."
+    },
+    "commons-37-example": {
+      "title": "Grc-θεός.ogg",
+      "speaker": "Erutuon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Grc-%CE%B8%CE%B5%CF%8C%CF%82.ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Grc-%CE%B8%CE%B5%CF%8C%CF%82.ogg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": "Reconstructed Attic Greek pronunciation of θεός \"god\". Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/commons-37-example.ogg",
+      "sha256": "fe51cfb41d28349a14aaea5e1e7a9e1b002333ca81af60b12065ddbf0e321731"
+    },
+    "commons-39-example": {
+      "title": "Grc-καί.oga",
+      "speaker": "Erutuon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Grc-%CE%BA%CE%B1%CE%AF.oga",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Grc-%CE%BA%CE%B1%CE%AF.oga",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": "Reconstructed Attic Greek pronunciation of καί \"and\". Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/commons-39-example.oga",
+      "sha256": "24ea98f5bd15b01bb5508c1def9d65ea8a3a869bcce7755d7ecfdf782bba88c0"
+    },
+    "commons-52-example": {
+      "title": "Grc-ψυχή.ogg",
+      "speaker": "Erutuon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Grc-%CF%88%CF%85%CF%87%CE%AE.ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Grc-%CF%88%CF%85%CF%87%CE%AE.ogg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "note": "Reconstructed Attic Greek pronunciation of ψυχή \"soul\". Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/commons-52-example.ogg",
+      "sha256": "90b655e4da90561da601e6c4175e2ea8dac50b6582045deaebd63738cf5bc20b"
+    },
+    "commons-54-example": {
+      "title": "He-אָב.ogg",
+      "speaker": "Ijon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:He-%D7%90%D6%B8%D7%91.ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/He-%D7%90%D6%B8%D7%91.ogg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "note": "Native Israeli pronunciation of this Hebrew word Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/commons-54-example.ogg",
+      "sha256": "a6f098b9be5f9c07e5df73783f2bfb7c40598f4c3354c79404d93477b024db11"
+    },
+    "commons-64-example": {
+      "title": "He-כֹּל.ogg",
+      "speaker": "dafna3.bot",
+      "source_url": "https://commons.wikimedia.org/wiki/File:He-%D7%9B%D6%B9%D6%BC%D7%9C.ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/He-%D7%9B%D6%B9%D6%BC%D7%9C.ogg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "note": "Native Israeli pronunciation of this Hebrew word Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/commons-64-example.ogg",
+      "sha256": "71c31af959aae106c1546632f37376a7760449eb8fc797f971be1503664a7ff7"
+    },
+    "commons-55-example": {
+      "title": "LL-Q9288 (heb)-Ijon-בַּיִת.wav",
+      "speaker": "Speaker: Ijon\nRecorder: Ijon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LL-Q9288_(heb)-Ijon-%D7%91%D6%B7%D6%BC%D7%99%D6%B4%D7%AA.wav",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/LL-Q9288_%28heb%29-Ijon-%D7%91%D6%B7%D6%BC%D7%99%D6%B4%D7%AA.wav",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "note": "Audio pronunciation file from the Lingua Libre  project. Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/commons-55-example.wav",
+      "sha256": "af7e86818663e2b456080c69743415abd00f5676e4bd9c67d7e71b4eb7bd559d"
+    },
+    "awb-57-example": {
+      "title": "Hebrew Lesson 9 Aleph with Beth Quiz 9.1-2.mp3",
+      "speaker": "Aleph with Beth — Andrew and Beth Case; flashcard compilation by Ruth",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://www.mediafire.com/file/r7jcc6pfjq321lf/Aleph_with_Beth_up_to_40_with_alphabet.apkg/file",
+      "archive_member": "1341",
+      "archive_filename": "Hebrew Lesson 9 Aleph with Beth Quiz 9.1-2.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "note": "Human lesson audio excerpt from the linked flashcard deck. Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/awb-57-example.mp3",
+      "sha256": "3c65642854ffd43137bd86b200eb112835e219cdee94ef03d30397212e71e1d1"
+    },
+    "awb-62-example": {
+      "title": "Hebrew Lesson 9 Aleph with Beth Quiz 9.1-12.mp3",
+      "speaker": "Aleph with Beth — Andrew and Beth Case; flashcard compilation by Ruth",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://www.mediafire.com/file/r7jcc6pfjq321lf/Aleph_with_Beth_up_to_40_with_alphabet.apkg/file",
+      "archive_member": "1347",
+      "archive_filename": "Hebrew Lesson 9 Aleph with Beth Quiz 9.1-12.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "note": "Human lesson audio excerpt from the linked flashcard deck. Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/awb-62-example.mp3",
+      "sha256": "fd74fadcef7b3c4075f5e406fd694a58411d7ab9bd968967e72e9be87c66922b"
+    },
+    "awb-63-example": {
+      "title": "jom.mp3",
+      "speaker": "Aleph with Beth — Andrew and Beth Case; flashcard compilation by Ruth",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://www.mediafire.com/file/r7jcc6pfjq321lf/Aleph_with_Beth_up_to_40_with_alphabet.apkg/file",
+      "archive_member": "1494",
+      "archive_filename": "jom.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "note": "Human lesson audio excerpt from the linked flashcard deck. Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/awb-63-example.mp3",
+      "sha256": "fd08bb46bd6352ee4d19e0c8b7f1abc1dd681b3b1d6029df598d3502bfbd7969"
+    },
+    "awb-68-example": {
+      "title": "sefer.mp3",
+      "speaker": "Aleph with Beth — Andrew and Beth Case; flashcard compilation by Ruth",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://www.mediafire.com/file/r7jcc6pfjq321lf/Aleph_with_Beth_up_to_40_with_alphabet.apkg/file",
+      "archive_member": "1215",
+      "archive_filename": "sefer.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "note": "Human lesson audio excerpt from the linked flashcard deck. Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/awb-68-example.mp3",
+      "sha256": "753b61dc59c87ae9004e7a23b6bc6b0cd9a9d4ccecc04885386df8ffb64167a6"
+    },
+    "awb-69-example": {
+      "title": "am.mp3",
+      "speaker": "Aleph with Beth — Andrew and Beth Case; flashcard compilation by Ruth",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://www.mediafire.com/file/r7jcc6pfjq321lf/Aleph_with_Beth_up_to_40_with_alphabet.apkg/file",
+      "archive_member": "1543",
+      "archive_filename": "am.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "note": "Human lesson audio excerpt from the linked flashcard deck. Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/awb-69-example.mp3",
+      "sha256": "07ef3be7fa00076354de88cdb958e85ff25de44b51b148bdc015e0416576e40a"
+    },
+    "awb-73-example": {
+      "title": "Hebrew Lesson 8 Aleph with Beth Quiz 8.1-2.mp3",
+      "speaker": "Aleph with Beth — Andrew and Beth Case; flashcard compilation by Ruth",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://www.mediafire.com/file/r7jcc6pfjq321lf/Aleph_with_Beth_up_to_40_with_alphabet.apkg/file",
+      "archive_member": "696",
+      "archive_filename": "Hebrew Lesson 8 Aleph with Beth Quiz 8.1-2.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "note": "Human lesson audio excerpt from the linked flashcard deck. Converted to mono MP3; loudness normalised.",
+      "original": "pipeline/audio_sources/awb-73-example.mp3",
+      "sha256": "8c3fa1b99ca6c31c5c75c95dbbb253754c0ba9c5cc2c1cb6edc093d85e918e16"
+    },
+    "arabic-alphabet": {
+      "title": "Arabic alphabets.ogg",
+      "speaker": "Atef1975",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Arabic_alphabets.ogg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Arabic_alphabets.ogg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original": "pipeline/audio_sources/arabic-alphabet.ogg",
+      "sha256": "29caeebeb66d43b9276c04c38103232626c3bc1b33c38139a42cfb8aaf63c586",
+      "note": "Human recitation of the Arabic alphabet. Excerpts converted to mono MP3 and loudness normalised. Adapted clips are CC BY-SA 4.0."
+    },
+    "commons-29-name": {
+      "title": "LL-Q13955 (ara)-Rashed Aljahdali-همزة.wav",
+      "speaker": "Speaker: Rashed Aljahdali\nRecorder: Rashed Aljahdali",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Rashed_Aljahdali-%D9%87%D9%85%D8%B2%D8%A9.wav",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/LL-Q13955_%28ara%29-Rashed_Aljahdali-%D9%87%D9%85%D8%B2%D8%A9.wav",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "original": "pipeline/audio_sources/commons-29-name.wav",
+      "sha256": "f0b788007fbbdc5f0ad54fd9d4631129f38453f7570edee60213a72ed239fe20",
+      "note": "Audio pronunciation file from the Lingua Libre  project. Converted to mono MP3; loudness normalised. Adaptation retains the source licence."
+    },
+    "commons-56-example": {
+      "title": "LL-Q9288 (heb)-Buffer-גדול.wav",
+      "speaker": "Speaker: Buffer\nRecorder: Buffer",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LL-Q9288_(heb)-Buffer-%D7%92%D7%93%D7%95%D7%9C.wav",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/LL-Q9288_%28heb%29-Buffer-%D7%92%D7%93%D7%95%D7%9C.wav",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original": "pipeline/audio_sources/commons-56-example.wav",
+      "sha256": "8b6e5886bfdbd8b56f8ac7acc88bf170b5b5ed58b928b144ae9638ed9efd485c",
+      "note": "Audio pronunciation file from the Lingua Libre  project. Converted to mono MP3; loudness normalised. Adaptation retains the source licence."
+    },
+    "commons-65-example": {
+      "title": "LL-Q9288 (heb)-Buffer-לב.wav",
+      "speaker": "Speaker: Buffer\nRecorder: Buffer",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LL-Q9288_(heb)-Buffer-%D7%9C%D7%91.wav",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/LL-Q9288_%28heb%29-Buffer-%D7%9C%D7%91.wav",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original": "pipeline/audio_sources/commons-65-example.wav",
+      "sha256": "9002ac6424d2477ebb5d1a7c898cd2f32e59c13f7147b32430cddac39fd2cdab",
+      "note": "Audio pronunciation file from the Lingua Libre  project. Converted to mono MP3; loudness normalised. Adaptation retains the source licence."
+    },
+    "commons-66-example": {
+      "title": "LL-Q9288 (heb)-Buffer-מלך.wav",
+      "speaker": "Speaker: Buffer\nRecorder: Buffer",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LL-Q9288_(heb)-Buffer-%D7%9E%D7%9C%D7%9A.wav",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/LL-Q9288_%28heb%29-Buffer-%D7%9E%D7%9C%D7%9A.wav",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "original": "pipeline/audio_sources/commons-66-example.wav",
+      "sha256": "afc3047f9c8c34696f16a78a5d62bdd806db015740bb815561bfee2ebc7eac25",
+      "note": "Audio pronunciation file from the Lingua Libre  project. Converted to mono MP3; loudness normalised. Adaptation retains the source licence."
+    },
+    "awb-lesson-7": {
+      "title": "Lesson 7 - Alphabet Part 1",
+      "speaker": "Beth Case (Aleph with Beth)",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://anchor.fm/s/477de460/podcast/play/25121381/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-13%2Fae2a53c5-cdc9-f51b-64b2-ab0f80ec8206.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "original": "pipeline/audio_sources/awb-lesson-7-intro.flac",
+      "sha256": "c1b5c2078a3f8b0d0909e16e1e835127f1bd114f2f236ce811b5cf408a08fe9a",
+      "upstream_sha256": "c9f0b71ede52d6e925caf2a5d70496c096ce811caab1858af619799fb2d62825",
+      "source_excerpt": [
+        0,
+        116
+      ],
+      "note": "First 116 seconds of the official podcast, decoded to mono FLAC. Individual names excerpted between spoken repetitions and converted to MP3 with loudness normalisation. Biblical Hebrew teaching pronunciation; see https://freehebrew.online/pronunciation/."
+    },
+    "awb-lesson-10": {
+      "title": "Lesson 10 - Alphabet Part 2",
+      "speaker": "Beth Case (Aleph with Beth)",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://anchor.fm/s/477de460/podcast/play/25121157/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-13%2F8666c11d-d740-779e-443f-315ad116828a.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "original": "pipeline/audio_sources/awb-lesson-10-intro.flac",
+      "sha256": "c52ae0e4bfe3585fb28a022e92383e85fd77b764f58664e4e736dc76672ae79e",
+      "upstream_sha256": "9721179f04176be03b380178430bd7b60af54553a24a54b071c9ae16f8953ef8",
+      "source_excerpt": [
+        0,
+        116
+      ],
+      "note": "First 116 seconds of the official podcast, decoded to mono FLAC. Individual names excerpted between spoken repetitions and converted to MP3 with loudness normalisation. Biblical Hebrew teaching pronunciation; see https://freehebrew.online/pronunciation/."
+    },
+    "awb-lesson-13": {
+      "title": "Lesson 13 - Alphabet Part 3",
+      "speaker": "Beth Case (Aleph with Beth)",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://anchor.fm/s/477de460/podcast/play/25121769/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-13%2F17833e07-61c5-3b5d-06b1-603379a981b0.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "original": "pipeline/audio_sources/awb-lesson-13-intro.flac",
+      "sha256": "76afb97791d703d9ccd1e7e910b7752e71282cdb7cd23ae286b349cc0a9eb770",
+      "upstream_sha256": "f8e1d26c09364299eb77d388545faef9647ce5bf1920704e60718140797bf551",
+      "source_excerpt": [
+        0,
+        116
+      ],
+      "note": "First 116 seconds of the official podcast, decoded to mono FLAC. Individual names excerpted between spoken repetitions and converted to MP3 with loudness normalisation. Biblical Hebrew teaching pronunciation; see https://freehebrew.online/pronunciation/."
+    },
+    "awb-lesson-16": {
+      "title": "Lesson 16 - Alphabet Part 4",
+      "speaker": "Beth Case (Aleph with Beth)",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://anchor.fm/s/477de460/podcast/play/25121930/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-13%2F7ef30573-785a-fad3-0800-977999f37062.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "original": "pipeline/audio_sources/awb-lesson-16-intro.flac",
+      "sha256": "846400f1eb8981ed3b868c6b9d0678269c85536b56267ead1ef699cb740edb60",
+      "upstream_sha256": "445843c476443e42debc3b911f725c04459d65f959becea6751857323036155e",
+      "source_excerpt": [
+        0,
+        116
+      ],
+      "note": "First 116 seconds of the official podcast, decoded to mono FLAC. Individual names excerpted between spoken repetitions and converted to MP3 with loudness normalisation. Biblical Hebrew teaching pronunciation; see https://freehebrew.online/pronunciation/."
+    },
+    "awb-lesson-19": {
+      "title": "Lesson 19 - Alphabet Part 5",
+      "speaker": "Beth Case (Aleph with Beth)",
+      "source_url": "https://freehebrew.online/resources/",
+      "download_url": "https://anchor.fm/s/477de460/podcast/play/25122117/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-13%2F37d483ff-6962-ec96-1605-9ce7a65c5ddb.mp3",
+      "license": "CC0",
+      "license_url": "https://freehebrew.online/why-free/",
+      "original": "pipeline/audio_sources/awb-lesson-19-intro.flac",
+      "sha256": "57f9bbc34940566f9c3513968755b6f1458b48714b30fabd8e2f7524b5c16e5f",
+      "upstream_sha256": "554e325fee0550281b5cda6328a7e1e3f33f9b3bcc014aebcb0a37c1c6a9aa86",
+      "source_excerpt": [
+        0,
+        116
+      ],
+      "note": "First 116 seconds of the official podcast, decoded to mono FLAC. Individual names excerpted between spoken repetitions and converted to MP3 with loudness normalisation. Biblical Hebrew teaching pronunciation; see https://freehebrew.online/pronunciation/."
+    }
+  },
+  "letters": {
+    "30": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Alpha",
+        "source": "greek-alphabet",
+        "path": "audio/human/30-name.mp3",
+        "start": 1.8288,
+        "end": 2.5427
+      }
+    },
+    "31": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Beta",
+        "source": "greek-alphabet",
+        "path": "audio/human/31-name.mp3",
+        "start": 2.676,
+        "end": 3.3717
+      }
+    },
+    "32": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Gamma",
+        "source": "greek-alphabet",
+        "path": "audio/human/32-name.mp3",
+        "start": 3.5238,
+        "end": 4.1959
+      }
+    },
+    "33": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Delta",
+        "source": "greek-alphabet",
+        "path": "audio/human/33-name.mp3",
+        "start": 4.3444,
+        "end": 5.0699
+      }
+    },
+    "34": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Epsilon",
+        "source": "greek-alphabet",
+        "path": "audio/human/34-name.mp3",
+        "start": 5.2193,
+        "end": 5.9899
+      }
+    },
+    "35": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Zeta",
+        "source": "greek-alphabet",
+        "path": "audio/human/35-name.mp3",
+        "start": 6.0983,
+        "end": 6.8068
+      }
+    },
+    "36": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Eta",
+        "source": "greek-alphabet",
+        "path": "audio/human/36-name.mp3",
+        "start": 6.9702,
+        "end": 7.5885
+      }
+    },
+    "37": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Theta",
+        "source": "greek-alphabet",
+        "path": "audio/human/37-name.mp3",
+        "start": 7.6926,
+        "end": 8.4303
+      },
+      "example": {
+        "text": "θεός",
+        "source": "commons-37-example",
+        "path": "audio/human/37-example.mp3"
+      }
+    },
+    "38": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Iota",
+        "source": "greek-alphabet",
+        "path": "audio/human/38-name.mp3",
+        "start": 8.5576,
+        "end": 9.2886
+      }
+    },
+    "39": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Kappa",
+        "source": "greek-alphabet",
+        "path": "audio/human/39-name.mp3",
+        "start": 9.4176,
+        "end": 10.1086
+      },
+      "example": {
+        "text": "καί",
+        "source": "commons-39-example",
+        "path": "audio/human/39-example.mp3"
+      }
+    },
+    "40": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Lambda",
+        "source": "greek-alphabet",
+        "path": "audio/human/40-name.mp3",
+        "start": 10.2114,
+        "end": 10.9836
+      }
+    },
+    "41": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Mu",
+        "source": "greek-alphabet",
+        "path": "audio/human/41-name.mp3",
+        "start": 11.0596,
+        "end": 11.5627
+      }
+    },
+    "42": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Nu",
+        "source": "greek-alphabet",
+        "path": "audio/human/42-name.mp3",
+        "start": 11.8023,
+        "end": 12.2765
+      }
+    },
+    "43": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Xi",
+        "source": "greek-alphabet",
+        "path": "audio/human/43-name.mp3",
+        "start": 12.5402,
+        "end": 13.1368
+      }
+    },
+    "44": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Omicron",
+        "source": "greek-alphabet",
+        "path": "audio/human/44-name.mp3",
+        "start": 13.3812,
+        "end": 14.1822
+      }
+    },
+    "45": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Pi",
+        "source": "greek-alphabet",
+        "path": "audio/human/45-name.mp3",
+        "start": 14.3474,
+        "end": 14.7359
+      }
+    },
+    "46": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Rho",
+        "source": "greek-alphabet",
+        "path": "audio/human/46-name.mp3",
+        "start": 14.9886,
+        "end": 15.5119
+      }
+    },
+    "47": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Sigma",
+        "source": "greek-alphabet",
+        "path": "audio/human/47-name.mp3",
+        "start": 15.5463,
+        "end": 16.3988
+      }
+    },
+    "48": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Tau",
+        "source": "greek-alphabet",
+        "path": "audio/human/48-name.mp3",
+        "start": 16.5699,
+        "end": 17.131
+      }
+    },
+    "49": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Upsilon",
+        "source": "greek-alphabet",
+        "path": "audio/human/49-name.mp3",
+        "start": 17.29,
+        "end": 18.0948
+      }
+    },
+    "50": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Phi",
+        "source": "greek-alphabet",
+        "path": "audio/human/50-name.mp3",
+        "start": 18.0956,
+        "end": 18.6266
+      }
+    },
+    "51": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Chi",
+        "source": "greek-alphabet",
+        "path": "audio/human/51-name.mp3",
+        "start": 18.7668,
+        "end": 19.2832
+      }
+    },
+    "52": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Psi",
+        "source": "greek-alphabet",
+        "path": "audio/human/52-name.mp3",
+        "start": 19.4394,
+        "end": 20.0633
+      },
+      "example": {
+        "text": "ψυχή",
+        "source": "commons-52-example",
+        "path": "audio/human/52-example.mp3"
+      }
+    },
+    "53": {
+      "pronunciation": "Modern Greek letter names",
+      "name": {
+        "text": "Omega",
+        "source": "greek-alphabet",
+        "path": "audio/human/53-name.mp3",
+        "start": 20.0516,
+        "end": 20.805
+      }
+    },
+    "54": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "אָב",
+        "source": "commons-54-example",
+        "path": "audio/human/54-example.mp3"
+      },
+      "name": {
+        "text": "Alef",
+        "source": "awb-lesson-7",
+        "path": "audio/human/54-name.mp3",
+        "start": 28.869,
+        "end": 29.537
+      }
+    },
+    "64": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "כֹּל",
+        "source": "commons-64-example",
+        "path": "audio/human/64-example.mp3"
+      },
+      "name": {
+        "text": "Kaf",
+        "source": "awb-lesson-16",
+        "path": "audio/human/64-name.mp3",
+        "start": 52.757,
+        "end": 53.285
+      }
+    },
+    "55": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "בַּיִת",
+        "source": "commons-55-example",
+        "path": "audio/human/55-example.mp3"
+      },
+      "name": {
+        "text": "Bet",
+        "source": "awb-lesson-7",
+        "path": "audio/human/55-name.mp3",
+        "start": 34.954,
+        "end": 35.778
+      }
+    },
+    "57": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "דָּבָר",
+        "source": "awb-57-example",
+        "path": "audio/human/57-example.mp3"
+      },
+      "name": {
+        "text": "Dalet",
+        "source": "awb-lesson-10",
+        "path": "audio/human/57-name.mp3",
+        "start": 64.554,
+        "end": 65.566
+      }
+    },
+    "62": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "טוֹב",
+        "source": "awb-62-example",
+        "path": "audio/human/62-example.mp3"
+      },
+      "name": {
+        "text": "Tet",
+        "source": "awb-lesson-19",
+        "path": "audio/human/62-name.mp3",
+        "start": 107.911,
+        "end": 108.541
+      }
+    },
+    "63": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "יוֹם",
+        "source": "awb-63-example",
+        "path": "audio/human/63-example.mp3"
+      },
+      "name": {
+        "text": "Yod",
+        "source": "awb-lesson-7",
+        "path": "audio/human/63-name.mp3",
+        "start": 55.853,
+        "end": 56.581
+      }
+    },
+    "68": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "סֵפֶר",
+        "source": "awb-68-example",
+        "path": "audio/human/68-example.mp3"
+      },
+      "name": {
+        "text": "Samekh",
+        "source": "awb-lesson-19",
+        "path": "audio/human/68-name.mp3",
+        "start": 109.363,
+        "end": 110.239
+      }
+    },
+    "69": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "עַם",
+        "source": "awb-69-example",
+        "path": "audio/human/69-example.mp3"
+      },
+      "name": {
+        "text": "Ayin",
+        "source": "awb-lesson-19",
+        "path": "audio/human/69-name.mp3",
+        "start": 49.893,
+        "end": 50.765
+      }
+    },
+    "73": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "רֹאשׁ",
+        "source": "awb-73-example",
+        "path": "audio/human/73-example.mp3"
+      },
+      "name": {
+        "text": "Resh",
+        "source": "awb-lesson-10",
+        "path": "audio/human/73-name.mp3",
+        "start": 27.793,
+        "end": 28.629
+      }
+    },
+    "1": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Alif",
+        "source": "arabic-alphabet",
+        "path": "audio/human/01-name.mp3",
+        "start": 0.8294,
+        "end": 1.2963
+      }
+    },
+    "2": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Ba",
+        "source": "arabic-alphabet",
+        "path": "audio/human/02-name.mp3",
+        "start": 1.5645,
+        "end": 1.943
+      }
+    },
+    "3": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Ta",
+        "source": "arabic-alphabet",
+        "path": "audio/human/03-name.mp3",
+        "start": 2.278,
+        "end": 2.6689
+      }
+    },
+    "4": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Tha",
+        "source": "arabic-alphabet",
+        "path": "audio/human/04-name.mp3",
+        "start": 2.9238,
+        "end": 3.4059
+      }
+    },
+    "5": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Jim",
+        "source": "arabic-alphabet",
+        "path": "audio/human/05-name.mp3",
+        "start": 3.7633,
+        "end": 4.2644
+      }
+    },
+    "6": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Ha (heavy)",
+        "source": "arabic-alphabet",
+        "path": "audio/human/06-name.mp3",
+        "start": 4.539,
+        "end": 4.9682
+      }
+    },
+    "7": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Kha",
+        "source": "arabic-alphabet",
+        "path": "audio/human/07-name.mp3",
+        "start": 5.3064,
+        "end": 5.695
+      }
+    },
+    "8": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Dal",
+        "source": "arabic-alphabet",
+        "path": "audio/human/08-name.mp3",
+        "start": 6.0943,
+        "end": 6.5533
+      }
+    },
+    "9": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Dhal",
+        "source": "arabic-alphabet",
+        "path": "audio/human/09-name.mp3",
+        "start": 6.8549,
+        "end": 7.2638
+      }
+    },
+    "10": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Ra",
+        "source": "arabic-alphabet",
+        "path": "audio/human/10-name.mp3",
+        "start": 7.3327,
+        "end": 7.8221
+      }
+    },
+    "11": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Zay",
+        "source": "arabic-alphabet",
+        "path": "audio/human/11-name.mp3",
+        "start": 8.2009,
+        "end": 8.6322
+      }
+    },
+    "12": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Sin",
+        "source": "arabic-alphabet",
+        "path": "audio/human/12-name.mp3",
+        "start": 8.8204,
+        "end": 9.3608
+      }
+    },
+    "13": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Shin",
+        "source": "arabic-alphabet",
+        "path": "audio/human/13-name.mp3",
+        "start": 9.5346,
+        "end": 10.0578
+      }
+    },
+    "14": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Sad",
+        "source": "arabic-alphabet",
+        "path": "audio/human/14-name.mp3",
+        "start": 10.3346,
+        "end": 10.8061
+      }
+    },
+    "15": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Dad",
+        "source": "arabic-alphabet",
+        "path": "audio/human/15-name.mp3",
+        "start": 11.076,
+        "end": 11.5037
+      }
+    },
+    "16": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Ta (heavy)",
+        "source": "arabic-alphabet",
+        "path": "audio/human/16-name.mp3",
+        "start": 11.8108,
+        "end": 12.1401
+      }
+    },
+    "17": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Za (heavy)",
+        "source": "arabic-alphabet",
+        "path": "audio/human/17-name.mp3",
+        "start": 12.3112,
+        "end": 12.6735
+      }
+    },
+    "18": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Ayn",
+        "source": "arabic-alphabet",
+        "path": "audio/human/18-name.mp3",
+        "start": 13.2186,
+        "end": 13.7219
+      }
+    },
+    "19": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Ghayn",
+        "source": "arabic-alphabet",
+        "path": "audio/human/19-name.mp3",
+        "start": 13.8301,
+        "end": 14.3031
+      }
+    },
+    "20": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Fa",
+        "source": "arabic-alphabet",
+        "path": "audio/human/20-name.mp3",
+        "start": 14.5496,
+        "end": 14.9209
+      }
+    },
+    "21": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Qaf",
+        "source": "arabic-alphabet",
+        "path": "audio/human/21-name.mp3",
+        "start": 15.1142,
+        "end": 15.5612
+      }
+    },
+    "22": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Kaf",
+        "source": "arabic-alphabet",
+        "path": "audio/human/22-name.mp3",
+        "start": 15.7266,
+        "end": 16.1445
+      }
+    },
+    "23": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Lam",
+        "source": "arabic-alphabet",
+        "path": "audio/human/23-name.mp3",
+        "start": 16.4048,
+        "end": 16.8132
+      }
+    },
+    "24": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Mim",
+        "source": "arabic-alphabet",
+        "path": "audio/human/24-name.mp3",
+        "start": 17.0606,
+        "end": 17.4594
+      }
+    },
+    "25": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Nun",
+        "source": "arabic-alphabet",
+        "path": "audio/human/25-name.mp3",
+        "start": 17.6451,
+        "end": 18.1135
+      }
+    },
+    "26": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Ha (light)",
+        "source": "arabic-alphabet",
+        "path": "audio/human/26-name.mp3",
+        "start": 18.2731,
+        "end": 18.6319
+      }
+    },
+    "27": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Waw",
+        "source": "arabic-alphabet",
+        "path": "audio/human/27-name.mp3",
+        "start": 18.7862,
+        "end": 19.2779
+      }
+    },
+    "28": {
+      "pronunciation": "Arabic letter names",
+      "name": {
+        "text": "Ya",
+        "source": "arabic-alphabet",
+        "path": "audio/human/28-name.mp3",
+        "start": 19.2889,
+        "end": 19.7248
+      }
+    },
+    "29": {
+      "pronunciation": "Arabic letter name",
+      "name": {
+        "text": "Hamza",
+        "source": "commons-29-name",
+        "path": "audio/human/29-name.mp3"
+      }
+    },
+    "56": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "גָּדוֹל",
+        "source": "commons-56-example",
+        "path": "audio/human/56-example.mp3"
+      },
+      "name": {
+        "text": "Gimel",
+        "source": "awb-lesson-16",
+        "path": "audio/human/56-name.mp3",
+        "start": 28.444,
+        "end": 29.351
+      }
+    },
+    "65": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "לֵב",
+        "source": "commons-65-example",
+        "path": "audio/human/65-example.mp3"
+      },
+      "name": {
+        "text": "Lamed",
+        "source": "awb-lesson-13",
+        "path": "audio/human/65-name.mp3",
+        "start": 27.919,
+        "end": 28.855
+      }
+    },
+    "66": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "example": {
+        "text": "מֶלֶךְ",
+        "source": "commons-66-example",
+        "path": "audio/human/66-example.mp3"
+      },
+      "name": {
+        "text": "Mem",
+        "source": "awb-lesson-10",
+        "path": "audio/human/66-name.mp3",
+        "start": 97.814,
+        "end": 98.575
+      }
+    },
+    "58": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "He",
+        "source": "awb-lesson-7",
+        "path": "audio/human/58-name.mp3",
+        "start": 103.516,
+        "end": 104.112
+      }
+    },
+    "59": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "Vav",
+        "source": "awb-lesson-7",
+        "path": "audio/human/59-name.mp3",
+        "start": 113.467,
+        "end": 114.082
+      }
+    },
+    "60": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "Zayin",
+        "source": "awb-lesson-19",
+        "path": "audio/human/60-name.mp3",
+        "start": 29.463,
+        "end": 30.46
+      }
+    },
+    "61": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "Het",
+        "source": "awb-lesson-19",
+        "path": "audio/human/61-name.mp3",
+        "start": 56.341,
+        "end": 57.096
+      }
+    },
+    "67": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "Nun",
+        "source": "awb-lesson-13",
+        "path": "audio/human/67-name.mp3",
+        "start": 40.109,
+        "end": 41.013
+      }
+    },
+    "70": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "Pe",
+        "source": "awb-lesson-16",
+        "path": "audio/human/70-name.mp3",
+        "start": 75.054,
+        "end": 75.71
+      }
+    },
+    "71": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "Tsadi",
+        "source": "awb-lesson-19",
+        "path": "audio/human/71-name.mp3",
+        "start": 71.45,
+        "end": 72.31
+      }
+    },
+    "72": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "Qof",
+        "source": "awb-lesson-19",
+        "path": "audio/human/72-name.mp3",
+        "start": 35.148,
+        "end": 35.927
+      }
+    },
+    "74": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "Shin",
+        "source": "awb-lesson-7",
+        "path": "audio/human/74-name.mp3",
+        "start": 72.561,
+        "end": 73.285
+      }
+    },
+    "75": {
+      "pronunciation": "Letter name: Aleph with Beth teaching pronunciation",
+      "name": {
+        "text": "Tav",
+        "source": "awb-lesson-7",
+        "path": "audio/human/75-name.mp3",
+        "start": 60.233,
+        "end": 60.92
+      }
+    }
+  }
+}
