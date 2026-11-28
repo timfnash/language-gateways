@@ -2,7 +2,7 @@
 // A page includes <header id="site-header"></header> and <script type="module" src="assets/header.js">.
 import { supabase, configured, signOut } from './app.js';
 
-const FEEDBACK = 'mailto:courses@languagegateways.com?subject=' + encodeURIComponent('Flourishing in Diversity: feedback');
+const FEEDBACK = 'mailto:support@languagegateways.com?subject=' + encodeURIComponent('Flourishing in Diversity: feedback');
 
 const header = document.getElementById('site-header');
 header.innerHTML = `

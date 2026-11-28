@@ -53,11 +53,11 @@
     const show = which => ['ask', 'done', 'back'].forEach(id => { $(id).hidden = id !== which; });
 
     if (!configured) notConfiguredBanner();
-    else if (!valid) showMessage($('message'), 'This unsubscribe link isn’t complete. Please use the link from the email, or contact courses@languagegateways.com.');
+    else if (!valid) showMessage($('message'), 'This unsubscribe link isn’t complete. Please use the link from the email, or contact support@languagegateways.com.');
     else {
       const { data: isUnsubscribed, error } = await supabase.rpc('unsubscribe_status', { p_code: code });
-      if (error) showMessage($('message'), 'Something went wrong. Please try again, or email courses@languagegateways.com.');
-      else if (isUnsubscribed === null) showMessage($('message'), 'This unsubscribe link isn’t valid any more. Please email courses@languagegateways.com and we’ll take you off the list.');
+      if (error) showMessage($('message'), 'Something went wrong. Please try again, or email support@languagegateways.com.');
+      else if (isUnsubscribed === null) showMessage($('message'), 'This unsubscribe link isn’t valid any more. Please email support@languagegateways.com and we’ll take you off the list.');
       else if (isUnsubscribed) { $('heading').textContent = 'Unsubscribed'; show('done'); }
       else show('ask');
     }
@@ -67,8 +67,8 @@
       const { data, error } = await supabase.rpc('set_unsubscribed', { p_code: code, p_unsubscribe: unsubscribe });
       button.disabled = false;
       if (error || !data) return showMessage($('message'), error
-        ? 'Something went wrong. Please try again, or email courses@languagegateways.com.'
-        : 'This unsubscribe link isn’t valid any more. Please email courses@languagegateways.com and we’ll take you off the list.');
+        ? 'Something went wrong. Please try again, or email support@languagegateways.com.'
+        : 'This unsubscribe link isn’t valid any more. Please email support@languagegateways.com and we’ll take you off the list.');
       showMessage($('message'), '');
       $('heading').textContent = unsubscribe ? 'Unsubscribed' : 'Subscribed';
       show(unsubscribe ? 'done' : 'back');

@@ -73,12 +73,17 @@
       const { data } = code ? await supabase.rpc('join_cohort_info', { p_code: code }) : { data: [] };
       const cohort = data?.[0];
       if (!cohort) {
-        $('intro').textContent = 'This join link isn’t valid. Please ask your church for the current link, or contact courses@languagegateways.com.';
+        $('intro').textContent = 'This join link isn’t valid. Please ask your church for the current link, or contact support@languagegateways.com.';
         return;
       }
       $('intro').textContent = `Flourishing in Diversity is a five-session course on how a church’s linguistic diversity helps it flourish. Create your account to join ${cohort.church}’s group.`;
       $('cohort-line').textContent = `${cohort.church} · ${cohort.cohort}`;
       $('form').hidden = false;
+      const signIn = document.createElement('a');
+      signIn.href = pageUrl('index.html');
+      signIn.textContent = 'Already have a Language Gateways account? Sign in to join.';
+      signIn.addEventListener('click', () => sessionStorage.setItem('fid-join-code', code));
+      $('form').before(signIn);
 
       $('form').addEventListener('submit', async e => {
         e.preventDefault();

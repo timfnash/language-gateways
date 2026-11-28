@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!40-staging-config.sh
+!site/
+!site/**
+site/CNAME
+site/assets/config.js

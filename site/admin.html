@@ -26,7 +26,7 @@
 
     <section id="panel-requests" role="tabpanel" class="ui">
       <p class="lead">People who used a church’s join link and are waiting to be let in. Approving adds them to the
-        invitations list; declining deletes their account.</p>
+        invitations list. Declining closes their FID request.</p>
       <ul class="note-list requests" id="requests"></ul>
       <p class="message" id="request-message" hidden></p>
     </section>
@@ -233,7 +233,7 @@
       $('requests').addEventListener('click', async e => {
         const ok = e.target.closest('button[data-approve]'), no = e.target.closest('button[data-decline]');
         if (!ok && !no) return;
-        if (no && !await ask(`Decline ${no.dataset.email}?\n\nThis deletes the account they created.`, { ok: 'Decline', danger: true })) return;
+        if (no && !await ask(`Decline ${no.dataset.email}’s FID request?`, { ok: 'Decline', danger: true })) return;
         (ok || no).disabled = true;
         const { error, emailed, emailProblem } = ok
           ? await approve(ok.dataset.approve)
@@ -508,13 +508,13 @@
         if (!b) return;
         const email = b.dataset.remove, hasAccount = b.dataset.joined === 'true';
         const question = hasAccount
-          ? `Remove ${email}?\n\nThis permanently deletes their account, profile, notes and progress, and their invitation. They won't be able to sign in. This can't be undone.`
+          ? `Remove ${email} from FID?\n\nThis permanently deletes their FID profile, notes, progress and invitation.`
           : `Remove the invitation for ${email}?\n\nThey haven't signed up yet, so nothing else is affected.`;
-        if (!await ask(question, { ok: hasAccount ? 'Delete account' : 'Remove invitation', danger: true })) return;
+        if (!await ask(question, { ok: hasAccount ? 'Remove FID access' : 'Remove invitation', danger: true })) return;
         b.disabled = true;
         const { data, error } = await supabase.rpc('admin_remove_person', { p_email: email });
         if (error) { b.disabled = false; return showMessage($('remove-message'), error.message); }
-        showMessage($('remove-message'), data === 'account' ? `Removed ${email} and their account.` : `Removed the invitation for ${email}.`, 'ok');
+        showMessage($('remove-message'), data === 'account' ? `Removed FID access for ${email}.` : `Removed the invitation for ${email}.`, 'ok');
         loadAll();
       });
 

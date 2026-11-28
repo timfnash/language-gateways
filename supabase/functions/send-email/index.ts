@@ -19,8 +19,8 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const PUBLIC_KEY = Deno.env.get('SUPABASE_PUBLISHABLE_KEY') ?? Deno.env.get('SUPABASE_ANON_KEY')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SECRET_KEY') ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const SITE_URL = Deno.env.get('SITE_URL') ?? 'https://fid.languagegateways.com';
-const EMAIL_FROM = Deno.env.get('EMAIL_FROM') ?? 'Flourishing in Diversity <courses@languagegateways.com>';
-const REPLY_TO = 'courses@languagegateways.com';
+const EMAIL_FROM = Deno.env.get('EMAIL_FROM') ?? 'Flourishing in Diversity <support@languagegateways.com>';
+const REPLY_TO = 'support@languagegateways.com';
 const MAX_RECIPIENTS = 500;
 const EMAIL_DELIVERY_DISABLED = Deno.env.get('EMAIL_DELIVERY_DISABLED') === 'true';
 

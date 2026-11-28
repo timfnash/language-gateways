@@ -36,6 +36,7 @@ const NO_STANDARD = '20261009';
 const MOVE_SONGS_WORDS = '20261010';
 const UNSUBSCRIBE = '20261011';
 const UNSUBSCRIBE_STATUS = '20261012';
+const SHARED_ACCOUNTS = '20261128';
 for (const file of migrations.filter(f => f < LATER)) {
   await db.exec(readFileSync(`${repo}/migrations/${file}`, 'utf8'));
 }
@@ -675,7 +676,7 @@ await as(ids.tim, `select public.admin_remove_person('newer@example.com')`);
 check('removing an invitation removes its code', (await db.query(`select 1 from public.email_preferences where email = 'newer@example.com'`)).rows.length === 0);
 
 // The unsubscribe page shows where someone stands
-for (const file of migrations.filter(f => f >= UNSUBSCRIBE_STATUS)) {
+for (const file of migrations.filter(f => f >= UNSUBSCRIBE_STATUS && f < SHARED_ACCOUNTS)) {
   await db.exec(readFileSync(`${repo}/migrations/${file}`, 'utf8'));
 }
 const joCode = (await db.query(`select unsubscribe_code from public.email_preferences where email = 'jo@example.com'`)).rows[0].unsubscribe_code;
@@ -689,6 +690,42 @@ check('the page can tell an unsubscribed person (signed out)', jo1 === true);
 check('…a subscribed one', bob1 === false);
 check('…and an unknown code', none === null);
 check('…and resubscribing from the link works', jo2 === false);
+
+// Railway FID already uses its Auth hook without the original database triggers.
+await db.exec(`
+  drop trigger on_auth_user_enforce_invitation on auth.users;
+  drop trigger on_auth_user_created_profile on auth.users;
+`);
+for (const file of migrations.filter(f => f >= SHARED_ACCOUNTS)) {
+  await db.exec(readFileSync(`${repo}/migrations/${file}`, 'utf8'));
+}
+const shared = (await db.query(`
+  insert into auth.users (email, email_confirmed_at)
+  values ('shared-only@example.com', now()) returning id
+`)).rows[0].id;
+const claim = async (id, code) =>
+  (await as(id, `select public.claim_fid_membership(${code ? "'" + code + "'" : "null"}) as status`)).rows[0].status;
+check('shared account alone cannot claim FID', await claim(shared) === 'invitation_required');
+check('shared account alone cannot read FID course', (await as(shared, 'select id from public.courses')).rows.length === 0);
+check('shared account alone cannot read private media',
+  (await as(shared, "select name from storage.objects where bucket_id = 'course-media'")).rows.length === 0);
+const approvalCode = (await db.query("select join_code from public.cohorts where join_requires_approval and join_code is not null limit 1")).rows[0].join_code;
+check('shared account with an approval link becomes pending', await claim(shared, approvalCode) === 'pending');
+check('pending shared account cannot read courses', (await as(shared, 'select id from public.courses')).rows.length === 0);
+await db.exec(`update auth.users set email_confirmed_at = now() where id = '${ids.tim}'`);
+await as(ids.tim, `select public.decline_join_request('${shared}')`);
+check('declining FID preserves the shared identity',
+  (await db.query(`select id from auth.users where id = '${shared}'`)).rows.length === 1);
+await db.exec(`insert into public.invitations (email, church, cohort)
+  values ('shared-only@example.com', 'other-church', 'other-2026')`);
+check('existing shared account can claim a later invitation', await claim(shared) === 'active');
+check('claiming membership twice is safe', await claim(shared) === 'active');
+await as(ids.tim, "select public.admin_remove_person('shared-only@example.com')");
+check('removing FID preserves shared identity and revokes course access',
+  (await db.query(`select id from auth.users where id = '${shared}'`)).rows.length === 1 &&
+  (await as(shared, 'select id from public.courses')).rows.length === 0);
+const unverified = (await db.query("insert into auth.users(email) values ('shared-unverified@example.com') returning id")).rows[0].id;
+check('unverified identities cannot claim FID even with a link', await claim(unverified, approvalCode) === 'verification_required');
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

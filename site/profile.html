@@ -60,7 +60,47 @@
     const form = document.getElementById('form');
     const message = document.getElementById('message');
 
-    const { profile } = await requireSignedIn();
+    const { session, profile } = await requireSignedIn();
+    if (session) {
+      if (!profile) {
+        $('intro').textContent = 'Your Language Gateways account is ready. To access Flourishing in Diversity, use your invitation or your church’s join link.';
+      }
+      const account = document.createElement('section');
+      account.className = 'card';
+      const status = document.createElement('p');
+      status.setAttribute('role', 'status');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Link Google account';
+      account.append(button, status);
+      form.after(account);
+      const params = new URLSearchParams(location.search + '&' + location.hash.slice(1));
+      const problem = params.get('error_description');
+      if (problem) {
+        showMessage(status, friendlyError({ message: problem }));
+        history.replaceState(null, '', location.pathname);
+      }
+      const { data, error } = await supabase.auth.getUserIdentities();
+      if (error) {
+        button.disabled = true;
+        showMessage(status, friendlyError(error));
+      } else if (data.identities.some(identity => identity.provider === 'google')) {
+        button.hidden = true;
+        if (!problem) showMessage(status, 'Google account linked.', 'ok');
+      } else {
+        button.addEventListener('click', async () => {
+          button.disabled = true;
+          const { error: linkError } = await supabase.auth.linkIdentity({
+            provider: 'google',
+            options: { redirectTo: pageUrl('profile.html') },
+          });
+          if (linkError) {
+            button.disabled = false;
+            showMessage(status, friendlyError(linkError));
+          }
+        });
+      }
+    }
     if (profile) {
       const firstVisit = !profile.confirmed_at;
       if (firstVisit) {

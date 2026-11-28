@@ -19,7 +19,7 @@ export function showMessage(el, text, kind = 'error') {
 export function friendlyError(error) {
   const msg = error?.message || String(error || '');
   if (/invitation list|Database error saving new user/i.test(msg)) {
-    return 'This email address is not on the invitation list. Please use the address you were invited with, or contact courses@languagegateways.com.';
+    return 'This email address is not on the invitation list. Please use the address you were invited with, or contact support@languagegateways.com.';
   }
   if (/Invalid login credentials/i.test(msg)) return 'That email and password don’t match.';
   if (/Email not confirmed/i.test(msg)) return 'Please confirm your email address first: check your inbox for the link.';
@@ -56,7 +56,15 @@ export async function resendConfirmation(email) {
 // Where a signed-in person goes next: the profile page until they've confirmed it, then home.
 // People waiting for approval go home, which explains the wait.
 export async function nextPage(userId) {
-  const { data } = await supabase.from('profiles').select('confirmed_at, status').eq('id', userId).single();
+  let { data } = await supabase.from('profiles').select('confirmed_at, status').eq('id', userId).maybeSingle();
+  const code = sessionStorage.getItem('fid-join-code');
+  if (!data) {
+    const { data: status } = await supabase.rpc('claim_fid_membership', { p_code: code });
+    if (status === 'active' || status === 'pending') {
+      sessionStorage.removeItem('fid-join-code');
+      ({ data } = await supabase.from('profiles').select('confirmed_at, status').eq('id', userId).maybeSingle());
+    }
+  }
   return data?.confirmed_at || data?.status === 'pending' ? 'home.html' : 'profile.html';
 }
 

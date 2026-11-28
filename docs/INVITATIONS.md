@@ -58,7 +58,7 @@ filter by cohort first to select a whole cohort). The selection is kept while yo
 gather people from several cohorts. Then **Email selected**: write a subject and message (each copy starts
 "Dear <given name>,"; a blank line starts a new paragraph; links work), **Send a test to me** to see how it looks,
 then **Send**. Each person gets their own email, so nobody sees the other addresses. Replies go to
-courses@languagegateways.com. This uses the `send-email` Edge Function (see `supabase/functions/README.md`).
+support@languagegateways.com. This uses the `send-email` Edge Function (see `supabase/functions/README.md`).
 
 Each email has an unsubscribe link; opening it again later lets them resubscribe. People can also turn these emails
 off or on in their Profile. There's no Admin button to resubscribe someone: that's always their own choice. People who have

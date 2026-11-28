@@ -14,7 +14,7 @@ If the function isn't deployed yet, the Admin page approves directly and says th
    **Sending access**, domain `languagegateways.com` (already verified, because Supabase's SMTP uses Resend).
 2. **Secrets.** In Supabase → **Edge Functions → Secrets**, add:
    - `RESEND_API_KEY`: the key from step 1.
-   - Optional: `EMAIL_FROM` (default `Flourishing in Diversity <courses@languagegateways.com>`, which must be on
+   - Optional: `EMAIL_FROM` (default `Flourishing in Diversity <support@languagegateways.com>`, which must be on
      the verified domain) and `SITE_URL` (default `https://fid.languagegateways.com`).
 3. **The function.** In Supabase → **Edge Functions → Deploy a new function → Via Editor**: name it
    `approve-join-request`, replace the example code with the contents of `approve-join-request/index.ts`, and
