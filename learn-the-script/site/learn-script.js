@@ -3558,7 +3558,7 @@ function openInfo(kind) {
   const scriptAttrs = `dir="${escapeHtml(state.language.direction)}" lang="${escapeHtml(state.language.iso_code)}"`;
 
   if (kind === "word") {
-    $("info-content").innerHTML = wordDetailMarkup(word);
+    $("info-content").innerHTML = `<div class="word-detail-content">${wordDetailMarkup(word)}</div>`;
     const rootDetail = $("info-content").querySelector("[data-word-detail-root]");
     if (rootDetail) {
       const normalized = normalizeWordForMatch(word.normalized_word || word.display_word);
