@@ -22,3 +22,10 @@ with a public-domain King James Version fallback for differing versification.
 The adapted scripture dataset is distributed under the same
 CC BY-SA 4.0 licence. The unfoldingWord name is used only to identify the source
 and does not imply endorsement.
+
+Hebrew root families are adapted from the Open Scriptures Hebrew Bible
+Project’s [Hebrew Lexicon](https://github.com/openscriptures/HebrewLexicon/tree/21c9add13bc727d3a951361778e97e3ff7afd1ce)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Learn the
+Script links the lexicon’s explicit root families to the unfoldingWord
+lemmas when Strong’s number and Hebrew spelling agree. The existing corpus,
+glosses and grammar are preserved.

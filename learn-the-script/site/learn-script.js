@@ -61,7 +61,10 @@ const state = {
 
 const ARABIC_ALIASES = { "ة": "ت", "ى": "ي", "ئ": "ي", "ؤ": "و" };
 const ALEF_VARIANTS = new Set(["ا", "أ", "إ", "آ", "ٱ"]);
-const DATA_VERSION = "15";
+const DATA_VERSION = "16";
+const HEBREW_ROOT_CORPUS = "unfoldingword_uhb_2_1_32";
+const ROOT_PAGE_SIZE = 80;
+let hebrewRootIndex;
 const READER_VERSION = 3;
 const MAX_PASTED_CHARACTERS = 20000;
 const LESSON_PROGRESS_COOKIE = "learnScriptLessonProgressV1";
@@ -268,7 +271,11 @@ function setupEvents() {
   $("menu-script").addEventListener("click", () => { $("reader-menu").open = false; showLanguagePicker(); });
   $("reader-level-selector").addEventListener("click", async event => {
     const level = event.target.closest("[data-reader-level]")?.dataset.readerLevel;
-    if (!level || level === "root") return;
+    if (!level) return;
+    if (level === "root") {
+      void openRootBrowser(event.target.closest("button"));
+      return;
+    }
     if (state.lesson) clearLessonUi();
     if (level === "letter") { state.focusMode = "letter"; state.activeWord = null; showReader(); return; }
     if (level === "word" && state.currentText) {
@@ -372,6 +379,9 @@ function setupEvents() {
     if (audioButton) playAudio(audioButton.dataset.modalAudio, audioButton);
     const lemmaButton = event.target.closest("[data-open-word-lemma]");
     if (lemmaButton) void openLemmaInfo(Number(lemmaButton.dataset.openWordLemma));
+    const rootButton = event.target.closest("[data-open-root]");
+    if (rootButton) void openRootInfo(rootButton.dataset.openRoot);
+    if (event.target.closest("[data-browse-roots]")) void openRootBrowser();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !$("feedback-modal").hidden) closeFeedbackPrompt();
@@ -1343,7 +1353,9 @@ function updateBreadcrumb(view) {
   $("breadcrumb").hidden = false;
   $("reader-level-selector").hidden = view !== "read" || Boolean(state.introduction);
   const hideRoot = state.language?.language_key === "greek";
-  $("reader-level-selector").querySelector('[data-reader-level="root"]').hidden = hideRoot;
+  const rootButton = $("reader-level-selector").querySelector('[data-reader-level="root"]');
+  rootButton.hidden = hideRoot;
+  rootButton.disabled = state.corpus?.corpus_key !== HEBREW_ROOT_CORPUS;
   $("reader-level-selector").querySelector("[data-root-separator]").hidden = hideRoot;
   $("reader-level-selector").querySelectorAll("[data-reader-level]").forEach(button => {
     button.setAttribute("aria-current", button.dataset.readerLevel === state.focusMode ? "true" : "false");
@@ -1602,12 +1614,16 @@ async function openLemmaInfo(lemmaId) {
   const lemma = lemmas[0];
   if (!lemma) return;
   const forms = wordResult.words || [];
-  const descriptions = lemma.strong_number ? await morphologyFor(language, "strong", lemma.strong_number) : {};
-  if (state.language !== language) return;
+  const [descriptions, rootIndex] = await Promise.all([
+    lemma.strong_number ? morphologyFor(language, "strong", lemma.strong_number) : {},
+    hebrewRootsFor(corpus),
+  ]);
+  if (state.language !== language || state.corpus !== corpus) return;
   $("info-heading").textContent = "LEMMA DETAILS";
   $("info-content").innerHTML = `<p><strong dir="${escapeHtml(state.language.direction)}">${escapeHtml(lemma.lemma)}</strong>${lemma.transliteration ? ` (${escapeHtml(lemma.transliteration)})` : ""}</p>
     ${lemma.gloss ? `<p>Gloss: <strong>${escapeHtml(lemma.gloss)}</strong></p>` : ""}
     ${lemma.strong_number ? `<p>Strong’s number: <strong>${escapeHtml(lemma.strong_number)}</strong></p>` : ""}
+    ${rootLinkMarkup(rootIndex, rootIndex?.lemmas[lemmaId])}
     <p>There ${forms.length === 1 ? "is" : "are"} ${countNoun(forms.length, "word")} for this lemma in the selected corpus:</p>
     <div class="lemma-form-links">${forms.map(word => `<button type="button" data-lemma-word="${word.word_id}"><b>${escapeHtml(word.display_word)}</b>${word.display_transliteration ? `<small>${escapeHtml(word.display_transliteration)}</small>` : ""}${(descriptions[normalizeWordForMatch(word.display_word)] || []).map(label => `<small class="morphology-label">${escapeHtml(label)}</small>`).join("")}</button>`).join("") || "None loaded."}</div>
     `;
@@ -1618,6 +1634,85 @@ async function openLemmaInfo(lemmaId) {
       $("words-record-list").querySelector(`[data-word-record-id="${state.highlightedWordId}"]`)?.scrollIntoView({ block: "center" });
     });
   }));
+}
+
+function hebrewRootsFor(corpus) {
+  if (corpus?.corpus_key !== HEBREW_ROOT_CORPUS) return null;
+  hebrewRootIndex ||= fetchJSON("/data/hebrew-roots.json").catch(() => {
+    hebrewRootIndex = null;
+    return null;
+  });
+  return hebrewRootIndex;
+}
+
+function rootLinkMarkup(index, id) {
+  const root = index?.roots[id];
+  if (!root) return "";
+  return `<p><strong>Root:</strong> <button type="button" class="inline-lemma-link" data-open-root="${escapeHtml(id)}"><bdi lang="he" dir="rtl">${escapeHtml(root.label)}</bdi></button>${root.romanization ? ` (${escapeHtml(root.romanization)})` : ""}</p>`;
+}
+
+function wordRootMarkup(index, word, normalized) {
+  const id = index?.words[normalized];
+  return id && id === index.lemmas[word?.lemma_id] ? rootLinkMarkup(index, id) : "";
+}
+
+async function openRootBrowser(trigger) {
+  const corpus = state.corpus;
+  if (corpus?.corpus_key !== HEBREW_ROOT_CORPUS) return;
+  if (trigger) state.infoReturnFocus = trigger;
+  const content = $("info-content");
+  $("info-heading").textContent = "HEBREW ROOTS";
+  content.innerHTML = '<p data-roots-loading role="status">Loading Hebrew roots…</p>';
+  $("info-modal").hidden = false;
+  $("info-close").focus();
+  const loading = content.firstElementChild;
+  const index = await hebrewRootsFor(corpus);
+  if (!loading.isConnected || $("info-modal").hidden || state.corpus !== corpus) return;
+  if (!index) {
+    loading.textContent = "Hebrew roots could not be loaded.";
+    return;
+  }
+  content.innerHTML = `<label class="root-search-label">Find a root<input type="search" placeholder="Hebrew or romanization"></label>
+    <p data-root-count role="status"></p><div class="lemma-form-links" data-root-list></div>
+    <button type="button" class="inline-lemma-link" data-more-roots>Show more roots</button>`;
+  const search = content.querySelector("input");
+  const more = content.querySelector("[data-more-roots]");
+  const roots = Object.entries(index.roots).sort(([, a], [, b]) => a.label.localeCompare(b.label, "he"));
+  let limit = ROOT_PAGE_SIZE;
+  function renderRoots() {
+    const query = search.value.trim().toLowerCase();
+    const spelling = normalizeWordForMatch(query);
+    const matches = roots.filter(([, root]) => !query
+      || (spelling && normalizeWordForMatch(root.label).includes(spelling))
+      || root.romanization.toLowerCase().includes(query) || root.gloss.toLowerCase().includes(query));
+    content.querySelector("[data-root-count]").textContent = countNoun(matches.length, "root family", "root families");
+    content.querySelector("[data-root-list]").innerHTML = matches.slice(0, limit).map(([id, root]) => `
+      <button type="button" data-open-root="${escapeHtml(id)}"><b lang="he" dir="rtl">${escapeHtml(root.label)}</b>
+      <small>${escapeHtml([root.romanization, root.gloss].filter(Boolean).join(" · "))}</small></button>`).join("");
+    more.hidden = matches.length <= limit;
+  }
+  search.addEventListener("input", () => { limit = ROOT_PAGE_SIZE; renderRoots(); });
+  more.addEventListener("click", () => { limit += ROOT_PAGE_SIZE; renderRoots(); });
+  renderRoots();
+  search.focus();
+}
+
+async function openRootInfo(id) {
+  const corpus = state.corpus;
+  const content = $("info-content");
+  const current = content.firstElementChild;
+  const index = await hebrewRootsFor(corpus);
+  const root = index?.roots[id];
+  if (!root || !current?.isConnected || $("info-modal").hidden || state.corpus !== corpus) return;
+  $("info-heading").textContent = "HEBREW ROOT";
+  content.innerHTML = `<p><strong lang="he" dir="rtl">${escapeHtml(root.label)}</strong>${root.romanization ? ` (${escapeHtml(root.romanization)})` : ""}</p>
+    ${root.gloss ? `<p>${escapeHtml(root.gloss)}</p>` : ""}
+    <p>Related lemmas in this corpus</p><div class="lemma-form-links">${root.lemmas.map(lemma => `
+      <button type="button" data-open-word-lemma="${Number(lemma.id)}"><b lang="he" dir="rtl">${escapeHtml(lemma.lemma)}</b>
+      <small>${escapeHtml([lemma.romanization, lemma.gloss].filter(Boolean).join(" · "))}</small></button>`).join("")}</div>
+    <p><a href="https://github.com/openscriptures/HebrewLexicon" target="_blank" rel="noopener">Open Scriptures Hebrew Lexicon</a></p>
+    <button type="button" class="inline-lemma-link" data-browse-roots>Browse all roots</button>`;
+  $("info-close").focus();
 }
 
 async function viewLemmaWords(lemmaId) {
@@ -1702,7 +1797,7 @@ function openLetterPage(index) {
       <summary>More about ${escapeHtml(letter.name)} <span aria-hidden="true">+</span></summary>
     <section class="letter-sound-section" aria-labelledby="letter-sounds-heading">
       <h3 id="letter-sounds-heading">Sound</h3>
-      <div class="letter-sound-content">${letterSoundMarkup(letter, primaryLessonFormType(letter), "modal")}</div>
+      <div class="letter-sound-content">${letterSoundMarkup(letter, primaryLessonFormType(letter))}</div>
       ${audioRecordingNote(letter)}
     </section>
     <section class="letter-frequency-section" aria-labelledby="letter-frequency-heading">
@@ -2308,15 +2403,16 @@ function letterPronunciation(current, formType) {
     : Number(current.forms?.dagesh?.count) > 0 ? "Without dagesh, this consonant is not marked for doubling." : "" };
 }
 
-function letterSoundMarkup(current, formType, context) {
+function letterSoundMarkup(current, formType) {
   const pronunciation = letterPronunciation(current, formType);
   const sounds = pronunciation.sounds || [];
   return `<div class="letter-pronunciation"><span>${sounds.length ? escapeHtml(pronunciation.lead) : "Sound not available"}</span>
-    ${sounds.map(sound => soundWithAudio(current, sound, context)).join('<span class="sound-divider">or</span>')}</div>
+    ${sounds.map(sound => {
+      const phoneme = soundPhoneme(current, sound);
+      return `<bdi class="sound-variant">${escapeHtml(sound)}${phoneme !== sound ? ` <span class="phonetic-notation">/${escapeHtml(phoneme)}/</span>` : ""}</bdi>`;
+    }).join('<span class="sound-divider">or</span>')}</div>
     ${pronunciation.note ? `<p class="letter-pronunciation-note">${escapeHtml(pronunciation.note)}</p>` : ""}`;
 }
-
-const RECORDED_PHONEMES = new Set("a b d e f g h i j k l m n o p q r s t u v w x y z ð ħ ŋ ɔ ɛ ɣ ʃ ʔ ʕ θ tʰ pʰ kʰ tˤ".split(" "));
 
 function soundPhoneme(letter, sound) {
   if (state.language?.language_key !== "arabic") return sound;
@@ -2331,18 +2427,6 @@ function soundPhoneme(letter, sound) {
     ya: { ee: "iː", y: "j", i: "i" }, hamza: { "'": "ʔ" },
   };
   return perLetter[letter.letter_key]?.[sound] || sound;
-}
-
-function soundWithAudio(letter, sound, context) {
-  const phoneme = soundPhoneme(letter, sound);
-  if (sound === "silent") return '<span class="sound-variant">silent</span>';
-  const label = `Hear ${sound} for ${letter.name}`;
-  const path = RECORDED_PHONEMES.has(phoneme)
-    ? `audio/phonemes/ipa-${Array.from(phoneme, char => char.codePointAt(0).toString(16)).join("-")}.mp3`
-    : "";
-  const button = path ? lessonDetailAudio(path, label, context)
-    : `<button class="sound-audio-unavailable" type="button" disabled aria-label="Recording unavailable for ${escapeHtml(sound)}" title="Recording unavailable">${audioPlayIcon()}</button>`;
-  return `<span class="sound-with-audio"><span class="sound-variant">${escapeHtml(sound)}</span>${button}</span>`;
 }
 
 function letterDetailMarkup(current, formType, context) {
@@ -2368,7 +2452,7 @@ function letterDetailMarkup(current, formType, context) {
       <p class="lesson-stat"><span class="lesson-stat-label">In the ${escapeHtml(state.corpus.name)} <sup>*</sup></span><strong>${coverage}%</strong></p>
     ${forms.length > 1 ? `<div class="lesson-stat"><span class="lesson-stat-label">Written forms</span><div class="lesson-written-forms">${formsMarkup}</div></div>` : ""}
     </div>
-    <p class="detail-section-label">SOUND</p>${letterSoundMarkup(current, formType, context)}
+    <p class="detail-section-label">SOUND</p>${letterSoundMarkup(current, formType)}
     ${corpusCreditMarkup()}`;
 }
 
@@ -3415,6 +3499,7 @@ function wordDetailMarkup(word) {
     <p>It occurs ${countNoun(word.total_count, "time")} in ${countNoun(word.verse_count, "verse")} in ${countNoun(word.chapter_count, "chapter")} in ${countNoun(word.book_count, "book")}.</p>
     ${word.gloss ? `<p class="word-gloss"><span class="lesson-stat-label">Gloss</span><strong>${escapeHtml(word.gloss)}</strong></p>` : ""}
     ${word.lemma ? `<div class="word-lemma-detail"><span class="lesson-stat-label">Lemma</span><button class="inline-lemma-link" type="button" data-open-word-lemma="${word.lemma_id}"><strong ${scriptAttrs}>${escapeHtml(word.lemma)}</strong>${word.lemma_transliteration ? ` (${escapeHtml(word.lemma_transliteration)})` : ""}</button></div>` : ""}
+    ${state.corpus?.corpus_key === HEBREW_ROOT_CORPUS ? '<div data-word-detail-root></div>' : ""}
     ${corpusCreditMarkup()}`;
 }
 
@@ -3430,24 +3515,30 @@ async function openWordInformation(text, trigger, wordId = 0) {
   if (!language || !corpus || !normalized) return;
   state.infoReturnFocus = trigger;
   $("info-heading").textContent = "WORD INFORMATION";
-  $("info-content").innerHTML = `<div class="word-with-audio" dir="${escapeHtml(language.direction)}" lang="${escapeHtml(language.iso_code)}">
-    <strong>${escapeHtml(text)}</strong><button type="button" class="lesson-audio-button" data-word-speech="${escapeHtml(text)}" aria-label="Hear ${escapeHtml(text)}">${audioPlayIcon()}</button>
+  $("info-content").innerHTML = `<div class="word-with-audio word-information-heading">
+    <button type="button" class="lesson-audio-button" data-word-speech="${escapeHtml(text)}" aria-label="Hear ${escapeHtml(text)}">${audioPlayIcon()}</button>
+    <bdi lang="${escapeHtml(language.iso_code)}" dir="${escapeHtml(language.direction)}"><strong>${escapeHtml(text)}</strong></bdi>
   </div><div class="word-information-details"></div>`;
   const details = $("info-content").querySelector(".word-information-details");
   $("info-modal").hidden = false;
   $("info-close").focus();
   const cached = wordId ? state.words.find(item => Number(item.word_id) === wordId) : null;
   const query = new URLSearchParams({ corpus_id: corpus.corpus_id, word: text, limit: 1 });
-  const [morphology, result] = await Promise.all([
+  const [morphology, result, rootIndex] = await Promise.all([
     morphologyFor(language, "word", text),
     cached ? { words: [cached] } : fetchJSON(`/api/words?${query}`).catch(() => ({})),
+    hebrewRootsFor(corpus),
   ]);
   if (!details.isConnected || $("info-modal").hidden || state.language !== language || state.corpus !== corpus) return;
   const word = result.words?.[0];
   const labels = morphology[normalized] || [];
+  if (word?.display_transliteration) {
+    details.previousElementSibling.insertAdjacentHTML("beforeend", `<small dir="ltr">(${escapeHtml(word.display_transliteration)})</small>`);
+  }
   details.innerHTML = `${word?.gloss ? `<p><strong>Gloss:</strong> ${escapeHtml(word.gloss)}</p>` : ""}
     ${labels.length ? `<p><strong>Grammar:</strong></p><ul>${labels.map(label => `<li>${escapeHtml(label)}</li>`).join("")}</ul>` : ""}
     ${word?.lemma_id && word.lemma ? `<p><strong>Lemma:</strong> <button type="button" class="inline-lemma-link" data-open-word-lemma="${word.lemma_id}" dir="${escapeHtml(language.direction)}">${escapeHtml(word.lemma)}</button></p>` : ""}
+    ${wordRootMarkup(rootIndex, word, normalized)}
     ${!word?.gloss && !labels.length && !word?.lemma_id ? "<p>No dictionary details are available for this word yet.</p>" : ""}`;
 }
 
@@ -3468,6 +3559,15 @@ function openInfo(kind) {
 
   if (kind === "word") {
     $("info-content").innerHTML = wordDetailMarkup(word);
+    const rootDetail = $("info-content").querySelector("[data-word-detail-root]");
+    if (rootDetail) {
+      const normalized = normalizeWordForMatch(word.normalized_word || word.display_word);
+      void hebrewRootsFor(corpus).then(index => {
+        if (rootDetail.isConnected && !$("info-modal").hidden && state.corpus === corpus) {
+          rootDetail.innerHTML = wordRootMarkup(index, word, normalized);
+        }
+      });
+    }
   } else if (kind === "letter") {
     $("info-content").innerHTML = letterDetailMarkup(current, selectedLessonFormType(current), "modal");
   } else if (kind === "rank") {
