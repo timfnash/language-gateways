@@ -1303,7 +1303,33 @@ body.lesson-active #passage-text { padding-block: calc(var(--lesson-top, 114px) 
 .word-information-details ul { margin-block: .3rem 1rem; padding-inline: 0; list-style-position: inside; }
 .word-information-heading small { color: var(--muted); }
 .root-search-label { display: grid; gap: 6px; margin-block-end: 14px; }
+.root-progress-filter { margin-block-end: 14px; }
+.root-progress-filter button[aria-pressed="true"] { background: var(--gold); color: var(--purple); }
 .root-search-label input { min-width: 0; width: 100%; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; font: inherit; }
+.root-search-key { display: inline-block; padding: 2px 7px; border-radius: 5px; background: var(--gold-soft); letter-spacing: .08em; font-size: .85em; }
+.root-title bdi { font-family: var(--font-script); font-size: 2rem; }
+.modal-content .root-hint, .modal-content .root-source-note { color: var(--muted); font-size: .85rem; }
+.root-source-rule { margin-block: 18px 10px; border: 0; border-top: 1px solid var(--rule); }
+.root-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); }
+.root-cards button { min-width: 0; place-items: center; overflow-wrap: anywhere; }
+.root-lesson-intro h2, .root-lesson-question h2 { margin: 0; color: var(--purple); }
+.root-lesson-intro .root-title bdi { font-size: clamp(2.4rem, 10vw, 4rem); }
+.root-lesson-meaning { font-size: 1.25rem; font-weight: 700; }
+.root-lesson-examples { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 0; list-style: none; }
+.root-lesson-examples li { display: grid; gap: 3px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 10px; }
+.root-lesson-examples bdi, .root-lesson-question bdi, .root-lesson-report bdi { font-family: var(--font-script); font-size: 1.5rem; }
+.root-lesson-question { text-align: center; padding: clamp(20px, 6vw, 48px) 0; }
+.root-lesson-question .gloss-options { width: 100%; }
+.root-lesson-question .gloss-options button { padding: 8px; overflow-wrap: anywhere; }
+.root-lesson-question .gloss-options button.correct { background: #c9eed6; border-color: #218346; color: #12552c; }
+.root-lesson-question [role="status"] { min-height: 1.5em; }
+.word-extra { margin-block: 12px; }
+.word-extra summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.word-information-details .word-extra ul { margin-block-start: 8px; }
+.lemma-form-grammar { display: grid; gap: 6px; font-size: .85rem; }
+.lemma-form-grammar div { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.lemma-form-grammar dd { margin: 0; color: var(--muted); }
+.lesson-report-card .hebrew-unlocks { color: var(--purple); font-weight: 700; }
 .lemma-form-links .morphology-label { font-size: .75rem; line-height: 1.4; }
 #info-modal { z-index: 55; }
 .lesson-primary-button.secondary { margin-top: 10px; background: transparent; color: var(--purple); border: 1px solid var(--purple); }
