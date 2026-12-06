@@ -1461,7 +1461,7 @@ function levelProgressMarkup(extraClass = "") {
   const levels = [
     { name: "Letter", value: completedLessonCoverage(), tab: "letters" },
     { name: "Root", value: rootCoverage, showZero: rootCoverage === 0, tab: state.corpus.corpus_key === HEBREW_ROOT_CORPUS ? "roots" : null },
-    { name: "Lemma", value: lemmaLevelCoverage(), tab: "lemmas" },
+    { name: "Base word", value: lemmaLevelCoverage(), tab: "lemmas" },
     { name: "Word", value: wordLevelCoverage(), tab: "words" },
   ].filter(level => level.name !== "Root" || state.language.language_key !== "greek");
   const rings = levels.map(({ name, value, showZero }, index) => {
@@ -1544,7 +1544,7 @@ async function switchRecordTab(tab, details = true) {
   $("letters-record").hidden = state.recordTab !== "letters";
   $("words-record").hidden = state.recordTab !== "words";
   $("lemmas-record").hidden = state.recordTab !== "lemmas";
-  const names = { letters: "Letters", lemmas: "Lemmas", words: "Words" };
+  const names = { letters: "Letters", lemmas: "Base words", words: "Words" };
   $("alphabet-heading").textContent = details ? names[state.recordTab] : "Your Progress";
   for (const id of ["letters-record", "words-record", "lemmas-record"]) {
     if (!details) $(id).hidden = true;
@@ -1561,13 +1561,13 @@ async function switchRecordTab(tab, details = true) {
     }
     renderWordsRecord();
   } else if (state.recordTab === "lemmas") {
-    $("lemmas-record-summary").textContent = "Loading lemmas…";
+    $("lemmas-record-summary").textContent = "Loading base words…";
     try {
       await loadAllWords();
       if (!state.lemmas.length) state.lemmas = await fetchJSON(`/api/lemmas?language=${encodeURIComponent(state.language.language_key)}&limit=100000`);
       renderLemmasRecord();
     } catch {
-      $("lemmas-record-summary").textContent = "Lemma records could not be loaded.";
+      $("lemmas-record-summary").textContent = "Base words could not be loaded.";
     }
   }
   if (details && state.progressRecordOpen) updateProgressRecordDescription();
@@ -1575,7 +1575,7 @@ async function switchRecordTab(tab, details = true) {
 
 function updateProgressRecordDescription() {
   const percentages = { letters: completedLessonCoverage, lemmas: lemmaLevelCoverage, words: wordLevelCoverage };
-  const level = { letters: "letter", lemmas: "lemmas", words: "words" }[state.recordTab];
+  const level = { letters: "letter", lemmas: "base word", words: "word" }[state.recordTab];
   $("progress-record-description").innerHTML = `You have learned <strong>${formatPct(percentages[state.recordTab]())}%</strong> of the ${escapeHtml(state.corpus.name)} at the ${level} level.${state.recordTab === "lemmas" ? "<br>" : ""}`;
 }
 
@@ -1641,7 +1641,7 @@ function renderLemmasRecord() {
     <span class="word-record-rank">${ranks.get(Number(lemma.lemma_id))}</span>
     <div class="record-word-copy"><div class="record-word-heading"><b>${escapeHtml(lemma.lemma)}</b>${lemma.transliteration ? `<small>(${escapeHtml(lemma.transliteration)})</small>` : ""}</div>${lemma.gloss ? `<span dir="auto">${escapeHtml(lemma.gloss)}</span>` : ""}</div>
     <div class="word-record-actions"><button type="button" data-lemma-info="${lemma.lemma_id}">View words</button></div>
-  </article>`; }).join("") || '<p class="empty-word-record">No lemma records match this filter yet.</p>';
+  </article>`; }).join("") || '<p class="empty-word-record">No base words match this filter yet.</p>';
 }
 
 async function openLemmaInfo(lemmaId) {
@@ -1777,9 +1777,10 @@ async function openRootInfo(id) {
   content.innerHTML = `<p class="root-title"><bdi lang="he" dir="rtl">${escapeHtml(root.label)}</bdi> ${rootSearchKeyMarkup(root)}</p>
     ${root.gloss ? `<p>${escapeHtml(root.gloss)}</p>` : ""}
     <button type="button" class="primary-button" data-practice-root="${escapeHtml(id)}">${practisedRoots().has(id) ? "Review root lesson" : "Start root lesson"}</button>
-    <p>Words in this family</p><div class="lemma-form-links root-cards">${root.lemmas.map(lemma => `
+    <p>Base words in this family</p><div class="lemma-form-links root-cards">${root.lemmas.map(lemma => `
       <button type="button" data-open-word-lemma="${Number(lemma.id)}"><b lang="he" dir="rtl">${escapeHtml(lemma.lemma)}</b>
       <small>${escapeHtml([lemma.romanization, lemma.gloss].filter(Boolean).join(" · "))}</small></button>`).join("")}</div>
+    <p>${countNoun(root.lemmas.length, "base word")} matched in the ${escapeHtml(corpus.name)} corpus. Other words in this family may be absent.</p>
     <button type="button" class="inline-lemma-link" data-browse-roots>Browse all roots</button>
     <hr class="root-source-rule"><p class="root-source-note"><em>Root families come from the <a href="https://github.com/openscriptures/HebrewLexicon" target="_blank" rel="noopener">Open Scriptures data on GitHub</a> and are matched to the unfoldingWord Hebrew Bible.</em></p>`;
   $("info-close").focus();

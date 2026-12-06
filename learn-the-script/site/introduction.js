@@ -14,9 +14,9 @@ const INTRODUCTIONS = {
     { section: 1, text: 'There are 22 letters in the Hebrew alphabet.', alphabet: true },
     { section: 1, text: '5 letters have separate final forms.', pairs: [['כ','ך','Kaf'],['מ','ם','Mem'],['נ','ן','Nun'],['פ','ף','Pe'],['צ','ץ','Tsadi']], forms: true },
     { section: 1, text: 'A dot (dagesh) changes the pronunciation of 6 letters.', pairs: [['ב','בּ','Bet'],['ג','גּ','Gimel'],['ד','דּ','Dalet'],['כ','כּ','Kaf'],['פ','פּ','Pe'],['ת','תּ','Tav']], note: 'Learn forms with and without dagesh in separate lessons. Dagesh can also mark a doubled consonant; mappiq and shuruq use the same dot.', forms: true },
-    { section: 2, text: 'Many Hebrew words are built from 3 letter roots. For example:', examples: [['מ־ל־ך','(m-l-k)','represents the idea of ruling.']] },
-    { section: 2, text: 'From the root, we get the headwords in a dictionary (lemma). For example, from מ-ל-ך (m-l-k):', examples: [['מֶלֶךְ','melekh','king'],['מַלְכָּה','malkah','queen'],['מַלְכוּת','malkhut','reign or kingdom']] },
-    { section: 2, text: 'From the lemma, we get the various forms of the word. For example:', examples: [['מְלָכִים','melakhim','kings'],['מְלָכוֹת','melakhot','queens'],['מַלְכַּת','malkat','queen of']] },
+    { section: 2, text: 'Many Hebrew words belong to families. A root is the set of letters they share. For example:', examples: [['מ־ל־ך','m · l · k','connects words about kings and ruling.']] },
+    { section: 2, text: 'One root can give us several base words. From מ־ל־ך (m · l · k):', examples: [['מֶלֶךְ','melekh','king'],['מַלְכָּה','malkah','queen'],['מַלְכוּת','malkhut','reign or kingdom']] },
+    { section: 2, text: 'A base word can change form as it is used in a sentence. For example:', examples: [['מְלָכִים','melakhim','kings'],['מְלָכוֹת','melakhot','queens'],['מַלְכַּת','malkat','queen of']] },
     { section: 2, text: 'Words that would be separated by gaps in English are often joined together in Hebrew. For example:', joined: true, examples: [['וּמַלְכַּת־שְׁבָא','umalkat-sheva','And the queen of Sheba.']] },
   ]},
   greek: { name: 'Biblical Greek', sections: ['The Script', 'The Letters'], steps: [
@@ -115,10 +115,8 @@ function renderIntroduction() {
       }).join('')}</div>
     </div>`;
   }).join('');
-  const conclusion = state.account?.authenticated
-    ? 'You’ve completed the introduction. Now let’s start finding those letters in your chosen text.'
-    : 'Sign in or create an account to save your progress.';
-  $('introduction-panel').innerHTML = `<div class="intro-explanation-body${step ? '' : ' intro-conclusion'}"><h2 id="intro-instruction" tabindex="-1">${step ? escapeHtml(step.text) : 'Congratulations!'} ${step?.forms ? formsInfoButton() : ''}</h2>${step?.note ? `<p class="intro-teaching-note">${escapeHtml(step.note)}</p>` : ''}${step ? '' : `<span class="celebration-mark" aria-hidden="true">★</span><p class="intro-conclusion-copy">${conclusion}</p><button type="button" class="intro-conclusion-action" data-intro-next>${state.account?.authenticated ? 'Next' : 'Sign in'}</button>`}<p id="intro-feedback" role="status"></p><div id="intro-demo"></div></div>`;
+  const conclusion = 'You’ve completed the introduction. Now let’s start finding those letters in your chosen text.';
+  $('introduction-panel').innerHTML = `<div class="intro-explanation-body${step ? '' : ' intro-conclusion'}"><h2 id="intro-instruction" tabindex="-1">${step ? escapeHtml(step.text) : 'Congratulations!'} ${step?.forms ? formsInfoButton() : ''}</h2>${step?.note ? `<p class="intro-teaching-note">${escapeHtml(step.note)}</p>` : ''}${step ? '' : `<span class="celebration-mark" aria-hidden="true">★</span><p class="intro-conclusion-copy">${conclusion}</p><button type="button" class="intro-conclusion-action" data-intro-next>Start learning</button>`}<p id="intro-feedback" role="status"></p><div id="intro-demo"></div></div>`;
   $('intro-dock').innerHTML = `<div class="intro-actions">${step && !step.exercise ? '<button type="button" data-intro-next>Next</button>' : ''}</div><nav class="intro-progress-strip" aria-label="Introduction sections" ${step ? '' : 'hidden'}>${nav}<button type="button" data-intro-step="${config.steps.length}" class="intro-section-dot intro-finish-dot ${!step ? 'active' : intro.sessionCompleted.length === config.steps.length ? 'completed' : ''}" aria-label="Conclusion${!step ? ', current' : ''}" ${intro.sessionCompleted.length === config.steps.length ? '' : 'disabled'}></button></nav><span class="sr-only" role="status">${intro.sessionCompleted.length} of ${config.steps.length} introduction steps completed</span>`;
   if (!step && !intro.celebrated) { intro.celebrated = true; showLessonConfetti($('introduction-panel')); }
   renderIntroText(step || {});
@@ -233,7 +231,6 @@ document.addEventListener('click', event => {
     if(intro.index<config.steps.length) introAdvance();
     else {
       intro.progress.done=true; persistIntroProgress(intro.progress);
-      if (!state.account?.authenticated) { openAccountModal(); return; }
       const {counts}=countLetters(state.currentText.text);
       const index=state.letters.findIndex(l => counts.get(l.canonical_char)>0 && lessonFormTypes(l).some(f=>!isLessonComplete(l,f)));
       if(index>=0) { state.activeLetterIndex=index; state.activeForm=lessonFormTypes(currentLetter()).find(f=>!isLessonComplete(currentLetter(),f)); if(state.language.language_key==='greek') state.readerCase=state.activeForm; }

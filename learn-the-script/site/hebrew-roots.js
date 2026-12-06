@@ -319,7 +319,7 @@ async function showHebrewUnlocks(container, corpus) {
   const completed = practisedRoots();
   const ready = unlockedRoots.filter(([id]) => !completed.has(id));
   const firstRoot = ready.find(([, root]) => root.lemmas.length > 1) || ready[0] || unlockedRoots[0];
-  container.textContent = `You’ve unlocked ${countNoun(unlockedRoots.length, "root")} and ${countNoun(unlockedLemmas.size, "base word")} (lemmas).`;
+  container.textContent = `You’ve unlocked ${countNoun(unlockedRoots.length, "root")} and ${countNoun(unlockedLemmas.size, "base word")}.`;
   if (firstRoot) {
     const button = document.createElement("button");
     button.type = "button";
