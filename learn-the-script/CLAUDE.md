@@ -6,8 +6,8 @@ https://lts.languagegateways.com/. This directory is the whole app; the repo als
 
 ## Hard rules
 
-- **Pushing to `learn-the-script` deploys production on Railway.** Never push to it directly and never merge
-  without Tim's say-so. Work on `lts/<topic>` branches and open a PR into `learn-the-script`.
+- **`learn-the-script` is the production branch** (Railway deploys it once production is connected to the repo: see
+  `docs/DEVELOPMENT.md`). Never push to it directly and never merge without Tim's say-so. Work on `lts/<topic>` branches and open a PR into `learn-the-script`.
 - Try risky changes on the **staging** branch (`learn-the-script-staging`) first: see `docs/DEVELOPMENT.md`.
 - **Never commit secrets or user data.** `.env`, `*.db` (except `site/data/word-morphology.db`) and OAuth files are
   git-ignored. The repo is public. Production credentials and the user database live only in Railway.
