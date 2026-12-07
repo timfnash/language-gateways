@@ -393,6 +393,7 @@ function setupEvents() {
     else if (event.key === "Escape" && !$("info-modal").hidden) closeInfo();
     else if (event.key === "Escape" && !$("alphabet-modal").hidden) dismissAlphabetChart();
     else if (event.key === "Escape" && state.lesson?.stage?.startsWith("root-")) finishRootLesson();
+    else if (event.key === "Escape" && state.lesson?.family) returnToLetterResults();
     else if (event.key === "Escape" && document.body.classList.contains("lesson-active")) returnToReader();
   });
   $("letter-back").addEventListener("click", () => moveOccurrence(-1));
@@ -469,6 +470,8 @@ function setupEvents() {
     if (wordInfo) void openWordInformation(wordInfo.dataset.wordInfo, wordInfo, Number(wordInfo.dataset.wordId));
     const lemmaInfo = event.target.closest("[data-lemma-info]");
     if (lemmaInfo) openLemmaInfo(Number(lemmaInfo.dataset.lemmaInfo));
+    const baseWord = event.target.closest("[data-start-base-word]");
+    if (baseWord) void startBaseWordLesson(Number(baseWord.dataset.startBaseWord), baseWord);
   });
   document.querySelectorAll("[data-reader-case]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -493,6 +496,9 @@ function setupEvents() {
   $("lesson-app").addEventListener("click", (event) => {
     const practice = event.target.closest("[data-practice-root]");
     if (practice) void startRootLesson(practice.dataset.practiceRoot, practice);
+    const baseWord = event.target.closest("[data-start-base-word]");
+    if (baseWord) void startBaseWordLesson(Number(baseWord.dataset.startBaseWord), baseWord);
+    if (event.target.closest("[data-family-done]")) returnToLetterResults();
     const rootAnswer = event.target.closest("[data-root-answer]");
     if (rootAnswer) answerRootChoice(rootAnswer);
     if (event.target.closest("[data-root-next]")) advanceRootLesson();
@@ -1372,7 +1378,7 @@ function updateBreadcrumb(view) {
   rootButton.disabled = state.corpus?.corpus_key !== HEBREW_ROOT_CORPUS;
   $("reader-level-selector").querySelector("[data-root-separator]").hidden = hideRoot;
   $("reader-level-selector").querySelectorAll("[data-reader-level]").forEach(button => {
-    const level = state.lesson?.stage?.startsWith("root-") ? "root" : state.focusMode;
+    const level = state.lesson?.family ? "lemma" : state.lesson?.stage?.startsWith("root-") ? "root" : state.focusMode;
     button.setAttribute("aria-current", button.dataset.readerLevel === level ? "true" : "false");
   });
 }
@@ -1609,6 +1615,8 @@ function renderWordsRecord() {
 }
 
 function renderLemmasRecord() {
+  const familyLessons = state.corpus.corpus_key === HEBREW_ROOT_CORPUS;
+  const learned = familyLessons ? learnedBaseWords() : new Set();
   document.querySelectorAll("[data-lemma-sort]").forEach(button => {
     const selected = button.dataset.lemmaSort === state.lemmaSort;
     button.classList.toggle("selected", selected);
@@ -1628,7 +1636,13 @@ function renderLemmasRecord() {
     status.learned ||= isWordLearned(word);
     statuses.set(lemmaId, status);
   }
-  const statusFor = lemma => statuses.get(Number(lemma.lemma_id)) || { unlocked: false, learned: false };
+  const statusFor = lemma => {
+    const id = Number(lemma.lemma_id);
+    const status = statuses.get(id);
+    return familyLessons
+      ? { unlocked: Boolean(status) && isWordUnlocked({ display_word: lemma.lemma }), learned: learned.has(id) || Boolean(status?.learned) }
+      : status || { unlocked: false, learned: false };
+  };
   const ranks = new Map(state.lemmas.map((lemma, index) => [Number(lemma.lemma_id), index + 1]));
   const filtered = state.lemmas.filter(lemma => state.lemmaFilter === "all" || statusFor(lemma)[state.lemmaFilter]);
   filtered.sort((a, b) => state.lemmaSort === "alphabetical"
@@ -1640,7 +1654,8 @@ function renderLemmasRecord() {
   $("lemmas-record-list").innerHTML = lemmas.map(lemma => { const status = statusFor(lemma); return `<article class="word-record-row lemma-record-row${status.learned ? " learned" : ""}">
     <span class="word-record-rank">${ranks.get(Number(lemma.lemma_id))}</span>
     <div class="record-word-copy"><div class="record-word-heading"><b>${escapeHtml(lemma.lemma)}</b>${lemma.transliteration ? `<small>(${escapeHtml(lemma.transliteration)})</small>` : ""}</div>${lemma.gloss ? `<span dir="auto">${escapeHtml(lemma.gloss)}</span>` : ""}</div>
-    <div class="word-record-actions"><button type="button" data-lemma-info="${lemma.lemma_id}">View words</button></div>
+    <div class="word-record-actions"><button type="button" data-lemma-info="${lemma.lemma_id}">View words</button>
+    ${familyLessons && statuses.has(Number(lemma.lemma_id)) ? `<button type="button" data-start-base-word="${lemma.lemma_id}">${learned.has(Number(lemma.lemma_id)) ? "Review" : "Learn"}</button>` : ""}</div>
   </article>`; }).join("") || '<p class="empty-word-record">No base words match this filter yet.</p>';
 }
 
@@ -2816,16 +2831,16 @@ function renderLessonReport() {
   renderPassage(current);
   $("lesson-app").innerHTML = `
     <section class="lesson-report-card">
-      <h2>Congratulations!</h2>
+      <h2 tabindex="-1">Congratulations!</h2>
       <span class="celebration-mark" aria-hidden="true">★</span>
-      ${state.corpus?.corpus_key === HEBREW_ROOT_CORPUS ? '<p class="hebrew-unlocks" data-hebrew-unlocks role="status">Counting your unlocked roots and base words…</p>' : ""}
+      ${state.lesson.completedBefore ? '<div class="hebrew-family-unlocks" data-hebrew-unlocks><p role="status">Checking for new roots and base words…</p></div>' : ""}
       ${levelProgressMarkup("lesson-level-progress")}
       <p class="sr-only">You’ve unlocked ${formatPct(progress)}% of ${escapeHtml(state.language.name)} at the letter level.</p>
       <button class="lesson-primary-button" type="button" data-continue-after-report aria-label="${nextLetter ? 'Next letter' : 'Back to your text'}"><span aria-hidden="true">→</span></button>
     </section>`;
   renderLessonLevelProgress();
   const unlockSummary = $("lesson-app").querySelector("[data-hebrew-unlocks]");
-  if (unlockSummary) void showHebrewUnlocks(unlockSummary, state.corpus);
+  if (unlockSummary) void showHebrewUnlocks(unlockSummary, state.lesson);
   $("lesson-overlay").hidden = false;
   if (state.lesson.completedStages.has("phrase") && !state.lesson.celebrated) {
     state.lesson.celebrated = true;
@@ -3266,23 +3281,28 @@ function renderWordLevelLesson() {
   document.documentElement.style.setProperty("--lesson-top", `${document.querySelector(".top-chrome").offsetHeight}px`);
   $("word-translation").hidden = true;
   $("start-lesson").disabled = true;
-  const word = lesson.word;
-  $("letter-rank").textContent = word.rank;
-  $("letter-rank-total").textContent = `/ ${distinctWordCount()}`;
-  $("current-letter").textContent = word.display_word;
-  $("letter-cumulative").textContent = formatPct(wordCoverageIncluding(word));
-  renderStudyProgress("Word", ["word-intro", "word-find", "word-gloss", "word-report"].indexOf(lesson.stage), lesson.findRound, 3);
+  const { word, family } = lesson;
+  $("reader-toolbar").hidden = Boolean(family);
+  if (word) {
+    $("letter-rank").textContent = word.rank;
+    $("letter-rank-total").textContent = `/ ${distinctWordCount()}`;
+    $("current-letter").textContent = word.display_word;
+    $("letter-cumulative").textContent = formatPct(wordCoverageIncluding(word));
+  }
+  renderStudyProgress(family ? "Base word" : "Word", ["word-intro", "word-find", "word-gloss", "word-report"].indexOf(lesson.stage), lesson.findRound, 3);
   if (lesson.stage === "word-intro") {
     $("lesson-instruction-row").hidden = true;
-    $("lesson-app").innerHTML = `<section class="lesson-intro-card word-intro-card"><p class="lesson-card-level">WORD</p>
-      ${wordDetailMarkup(word)}
-      <button type="button" class="inline-lemma-link" data-word-info="${escapeHtml(word.display_word)}" data-word-id="${word.word_id}">Word info</button>
+    $("lesson-app").innerHTML = `<section class="lesson-intro-card ${family ? "root-lesson-intro base-word-intro" : "word-intro-card"}"><p class="lesson-card-level">${family ? "BASE WORD" : "WORD"}</p>
+      ${family ? baseWordLessonIntro(family) : `${wordDetailMarkup(word)}
+      <button type="button" class="inline-lemma-link" data-word-info="${escapeHtml(word.display_word)}" data-word-id="${word.word_id}">Word info</button>`}
       <button class="lesson-primary-button" type="button" data-word-next ${lesson.loadingExample ? "disabled" : ""}>FIND IT</button></section>`;
   } else if (lesson.stage === "word-find") renderWordFindRound();
   else if (lesson.stage === "word-gloss") renderWordGlossRound();
+  else if (family) renderBaseWordLessonReport(lesson);
   else renderWordLevelReport();
   $("lesson-overlay").hidden = lesson.stage === "word-find" && Boolean(lesson.verses.length);
   $("lesson-overlay").scrollTop = 0;
+  if (family && lesson.stage === "word-intro") $("lesson-app").querySelector("h2").focus();
 }
 
 function renderStudyProgress(name, activeIndex, findRound, findRounds, meaningLabel = "Meaning") {
@@ -3301,18 +3321,19 @@ function renderStudyProgress(name, activeIndex, findRound, findRounds, meaningLa
 }
 
 function renderWordFindRound() {
-  const lesson = state.lesson, word = lesson.word;
+  const lesson = state.lesson, { word, family } = lesson;
   lesson.findSelections = new Set();
   const verse = lesson.verses[lesson.findRound % Math.max(1, lesson.verses.length)];
   $("lesson-instruction-row").hidden = false;
-  showLessonInstruction(`Which highlighted ${Number(verse?.occurrence_count || 1) === 1 ? "word is" : "words are"} ${word.display_word}?`);
-  showLessonWordInfo(lesson.lastInfoWord || word.display_word);
+  showLessonInstruction(family ? `Tap every form of ${family.label} in the highlighted text.`
+    : `Which highlighted ${Number(verse?.occurrence_count || 1) === 1 ? "word is" : "words are"} ${word.display_word}?`);
+  if (!family) showLessonWordInfo(lesson.lastInfoWord || word.display_word);
   if (!verse) {
     $("lesson-app").innerHTML = `<section class="lesson-intro-card"><p>No verse example is available yet.</p><button data-word-next class="lesson-primary-button">Continue</button></section>`;
     return;
   }
-  renderStudyVerse(verse, token => wordMatchesTarget(token, word), {
-    useSelectedText: !lesson.externalVerse,
+  renderStudyVerse(verse, family ? lesson.familyMatches : token => wordMatchesTarget(token, word), {
+    useSelectedText: family ? verse.text_id === state.currentText?.textId : !lesson.externalVerse,
     note: lesson.externalVerse ? "This word is not in your selected text. Here is an example from elsewhere in the corpus." : "",
   });
 }
@@ -3368,7 +3389,7 @@ function answerTargetWord(button) {
   if (lesson?.stage === "root-find") { answerRootVerseWord(button); return; }
   if (!lesson?.wordMode || lesson.busy) return;
   lesson.lastInfoWord = button.textContent;
-  showLessonWordInfo(lesson.lastInfoWord);
+  if (!lesson.family) showLessonWordInfo(lesson.lastInfoWord);
   if (button.dataset.correct !== "true") { button.classList.add("incorrect"); playAnswerSound(false); registerWrongAttempt("word-find"); return; }
   button.classList.add("correct"); button.disabled = true; playAnswerSound(true);
   lesson.findSelections.add(button.dataset.token);
@@ -3393,25 +3414,28 @@ function toggleVerseTranslation(button) {
 }
 
 function renderWordGlossRound() {
-  const word = state.lesson.word;
-  const seen = new Set([String(word.gloss || "").toLocaleLowerCase()]);
-  const candidates = state.words.filter(item => item.gloss && item.word_id !== word.word_id && item.strong_number !== word.strong_number)
-    .sort((a, b) => Math.abs(b.rank - word.rank) - Math.abs(a.rank - word.rank));
+  const { word, family } = state.lesson;
+  const answer = family ? { gloss: family.gloss, display_word: family.label } : word;
+  const seen = new Set([String(answer.gloss || "").toLocaleLowerCase()]);
+  const candidates = state.words.filter(item => item.gloss && (family
+    ? Number(item.lemma_id) !== family.id
+    : item.word_id !== word.word_id && item.strong_number !== word.strong_number))
+    .sort((a, b) => Math.abs(b.rank - (word?.rank || 1)) - Math.abs(a.rank - (word?.rank || 1)));
   const distractors = candidates.filter(item => {
     const gloss = String(item.gloss).toLocaleLowerCase();
     if (seen.has(gloss)) return false;
     seen.add(gloss);
     return true;
   }).slice(0, 3);
-  if (!word.gloss || distractors.length < 3) {
+  if (!answer.gloss || distractors.length < 3) {
     $("lesson-instruction-row").hidden = true;
     $("lesson-app").innerHTML = `<section class="lesson-intro-card"><h2>Meaning</h2><p>A reviewed gloss has not been added for this word yet.</p><button data-word-next class="lesson-primary-button">Continue</button></section>`;
     return;
   }
-  showLessonInstruction(`What’s a possible translation of ${word.display_word}?`);
-  const options = shuffleChoices([word, ...distractors]);
-  $("lesson-app").innerHTML = `<section class="gloss-options">${options.map(item => `<button type="button" data-gloss-choice data-correct="${item.word_id === word.word_id}">${escapeHtml(item.gloss)}</button>`).join("")}</section>`;
-  showLessonWordInfo(word.display_word, word.word_id);
+  showLessonInstruction(`What’s a possible translation of ${answer.display_word}?`);
+  const options = shuffleChoices([answer, ...distractors]);
+  $("lesson-app").innerHTML = `<section class="gloss-options">${options.map(item => `<button type="button" data-gloss-choice data-correct="${item === answer}">${escapeHtml(item.gloss)}</button>`).join("")}</section>`;
+  if (word) showLessonWordInfo(word.display_word, word.word_id);
 }
 
 function answerGlossChoice(button) {
@@ -3921,6 +3945,10 @@ function completeCurrentLesson() {
   state.completedLessons.add(key);
   const knownAfter = knownCanonicalLetters();
   if (languageKey === "hebrew" && !wasComplete) {
+    if (state.corpus?.corpus_key === HEBREW_ROOT_CORPUS) {
+      state.lesson.completedBefore = completedBefore;
+      state.lesson.completedAfter = new Set(state.completedLessons);
+    }
     state.unlockLoading = loadNewlyUnlockedHebrewWords(completedBefore);
   } else if (knownAfter.size !== knownBefore.size) {
     state.unlockLoading = loadNewlyUnlockedWords(knownBefore, knownAfter);
@@ -3943,8 +3971,9 @@ function completeCurrentLesson() {
   }
 }
 
-function knownCanonicalLetters() {
-  return new Set(state.letters.filter(letter => isAnyLessonComplete(letter)).map(letter => letter.canonical_char));
+function knownCanonicalLetters(completed = state.completedLessons) {
+  return new Set(state.letters.filter(letter => lessonFormTypes(letter)
+    .some(form => completed.has(lessonProgressKey(letter, form)))).map(letter => letter.canonical_char));
 }
 
 function unlockedCorpusWords() {
@@ -4020,6 +4049,7 @@ function wordLevelCoverage() {
 
 function lemmaLevelCoverage() {
   const learnedLemmaIds = new Set(state.words.filter(isWordLearned).map(word => Number(word.lemma_id)).filter(Boolean));
+  if (state.corpus?.corpus_key === HEBREW_ROOT_CORPUS) learnedBaseWords().forEach(id => learnedLemmaIds.add(id));
   if (!learnedLemmaIds.size) return 0;
   const total = state.words.reduce((sum, word) => learnedLemmaIds.has(Number(word.lemma_id)) ? sum + Number(word.pct_of_corpus || 0) : sum, 0);
   return Math.max(0, Math.min(100, total));
