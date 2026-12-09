@@ -27,9 +27,17 @@ Copy nothing from Railway's production variables into `.env`.
   `/api/languages`, so the site cannot be opened directly) and `LTS_RELAY_RELEASE`.
 - Never attach the production custom domain (`lts.languagegateways.com`) to staging.
 
-## Production (status when this was written)
+## Production (checked in Railway on 9 Dec 2026)
 
-The production service was **not** connected to GitHub (Settings → Source showed Connect Repo, root `/`); it was
-deployed from a local folder with the Railway CLI, so pushes to `learn-the-script` did not deploy it. To connect it:
-Connect Repo → `language-gateways`, branch `learn-the-script`, root directory `/learn-the-script`. That deploys
-the branch's current code immediately, so do it only after the same code has been checked on staging.
+The production service is **not** connected to GitHub: Settings → Source shows Connect Repo and root `/`, and every
+deployment in its history says "via CLI" (`railway up`, the latest around 29 Nov). So pushing or merging to
+`learn-the-script` does **not** deploy production, and production does not yet have the later commits (for example
+"Show newly unlocked Hebrew roots and base words"). Staging, by contrast, deploys from GitHub on every push to
+`learn-the-script-staging`.
+
+To move production to GitHub deploys (agree it with Mohammad first, since he currently deploys with the CLI):
+Connect Repo → `language-gateways`, branch `learn-the-script`, root directory `/learn-the-script`. This deploys the
+branch's current code at once, so check the same commit on staging first.
+
+Custom domains (GoDaddy DNS, languagegateways.com): `lts` CNAME → `lts.up.railway.app` and `fid` CNAME →
+`ped8oq0q.up.railway.app`, each with its `_railway-verify` TXT record. Resend sends from the `send` subdomain.
