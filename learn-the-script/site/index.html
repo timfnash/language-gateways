@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="lg-words-light.png?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="learn-script.css?v=72">
+  <link rel="stylesheet" href="learn-script.css?v=74">
   <link rel="stylesheet" href="introduction.css?v=16">
 </head>
 <body>
@@ -66,7 +66,7 @@
           <span>LEVEL:</span>
           <button type="button" data-reader-level="letter">Letter</button><b aria-hidden="true">|</b>
           <button type="button" data-reader-level="root" disabled>Root</button><b data-root-separator aria-hidden="true">|</b>
-          <button type="button" data-reader-level="lemma">Lemma</button><b aria-hidden="true">|</b>
+          <button type="button" data-reader-level="lemma">Base words</button><b aria-hidden="true">|</b>
           <button type="button" data-reader-level="word">Word</button>
         </div>
       </nav>
@@ -276,11 +276,11 @@
       </div>
       <div id="lemmas-record" hidden>
         <div class="words-record-controls">
-          <div class="segmented-control" aria-label="Lemma order">
+          <div class="segmented-control" aria-label="Base word order">
             <button type="button" data-lemma-sort="frequency">1-9 <span>Frequency</span></button>
             <button type="button" data-lemma-sort="alphabetical">A-Z <span>Alphabetical</span></button>
           </div>
-          <div class="segmented-control" aria-label="Lemma filter">
+          <div class="segmented-control" aria-label="Base word filter">
             <button type="button" data-lemma-filter="learned">Learned</button>
             <button type="button" data-lemma-filter="unlocked">Unlocked</button>
             <button type="button" data-lemma-filter="all">All</button>
@@ -416,8 +416,9 @@
   </section>
 
   <script src="activity.js?v=2"></script>
-  <script src="introduction.js?v=13"></script>
-  <script src="hebrew-roots.js?v=72"></script>
-  <script src="learn-script.js?v=72"></script>
+  <script src="introduction.js?v=14"></script>
+  <script src="hebrew-roots.js?v=74"></script>
+  <script src="hebrew-families.js?v=74"></script>
+  <script src="learn-script.js?v=74"></script>
 </body>
 </html>

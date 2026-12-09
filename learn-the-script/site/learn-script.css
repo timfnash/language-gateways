@@ -1330,6 +1330,14 @@ body.lesson-active #passage-text { padding-block: calc(var(--lesson-top, 114px) 
 .lemma-form-grammar div { display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .lemma-form-grammar dd { margin: 0; color: var(--muted); }
 .lesson-report-card .hebrew-unlocks { color: var(--purple); font-weight: 700; }
+.hebrew-family-unlocks { margin-block: 14px 24px; }
+.family-unlock-section { margin-block: 16px; text-align: start; }
+.family-unlock-section h3 { margin: 0 0 6px; color: var(--purple); font-size: 17px; }
+.family-unlock-section h3 span { font-weight: 400; }
+.family-unlock-section .unlocked-word-list { margin-block: 0 8px; padding: 0; }
+.family-unlock-row > div { display: grid; }
+.family-unlock-row bdi { font-family: var(--font-script); font-size: 1.25em; }
+.family-unlock-row button { flex: 0 0 auto; }
 .lemma-form-links .morphology-label { font-size: .75rem; line-height: 1.4; }
 #info-modal { z-index: 55; }
 .lesson-primary-button.secondary { margin-top: 10px; background: transparent; color: var(--purple); border: 1px solid var(--purple); }

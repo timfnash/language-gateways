@@ -82,15 +82,19 @@ function rootLessonMatches(lesson, text) {
 async function loadRootVerses(lesson) {
   await loadAllWords();
   if (state.lesson !== lesson) return [];
+  const matches = text => rootLessonMatches(lesson, text);
+  return loadFamilyVerses(lesson, state.words.filter(word => matches(word.normalized_word)), matches);
+}
+
+async function loadFamilyVerses(lesson, words, matches) {
   const selected = state.currentText;
-  const words = state.words.filter(word => rootLessonMatches(lesson, word.normalized_word || word.display_word));
   const examples = [];
   const addExample = verse => {
     if (!verse?.content || examples.some(item => item.content === verse.content)) return;
-    const matches = extractWords(verse.content).map(token => rootLessonMatches(lesson, token.text));
-    if (matches.some(Boolean) && matches.includes(false)) examples.push(verse);
+    const choices = extractWords(verse.content).map(token => matches(token.text));
+    if (choices.some(Boolean) && choices.includes(false)) examples.push(verse);
   };
-  const forms = words.sort((a, b) => a.rank - b.rank);
+  const forms = [...words].sort((a, b) => a.rank - b.rank);
   const inText = new Set(extractWords(selected?.text || "").map(token => normalizeWordForMatch(token.text)));
   const localForms = forms.filter(word => inText.has(normalizeWordForMatch(word.normalized_word)));
   const formExamples = [...new Set([...localForms.slice(0, ROOT_FIND_ROUNDS), ...forms.slice(0, ROOT_FIND_ROUNDS)])];
@@ -98,19 +102,22 @@ async function loadRootVerses(lesson) {
     try { return await fetchJSON(`/api/verses?word_id=${form.word_id}&limit=6${query}`); }
     catch { return []; }
   };
+  const addGroups = groups => {
+    // Take an example from each form before repeating a form.
+    for (let round = 0; round < 6 && examples.length < ROOT_FIND_ROUNDS; round += 1) {
+      groups.forEach(group => addExample(group[round]));
+    }
+  };
   if (selected?.textId) {
     const groups = await Promise.all(localForms.slice(0, ROOT_FIND_ROUNDS)
       .map(form => fetchVerses(form, `&text_id=${encodeURIComponent(selected.textId)}`)));
-    groups.flat().forEach(addExample);
+    addGroups(groups);
   } else if (localForms.length) {
     addExample(selectedTextWordExample(localForms[0]));
   }
   if (state.lesson === lesson && examples.length < ROOT_FIND_ROUNDS) {
     const groups = await Promise.all(formExamples.map(form => fetchVerses(form)));
-    // Take an example from each form before repeating a form.
-    for (let round = 0; round < 6 && examples.length < ROOT_FIND_ROUNDS; round += 1) {
-      groups.forEach(group => addExample(group[round]));
-    }
+    addGroups(groups);
   }
   return examples.slice(0, ROOT_FIND_ROUNDS);
 }
@@ -293,39 +300,15 @@ function renderRootLessonReport(lesson) {
 
 function finishRootLesson() {
   if (!state.lesson?.stage?.startsWith("root-")) return;
+  returnToLetterResults();
+}
+
+function returnToLetterResults() {
   const previous = state.lesson?.letterReport;
   if (!previous) { returnToReader(); return; }
   state.lesson = previous;
   $("reader-toolbar").hidden = false;
   updateBreadcrumb("read");
   renderLessonReport();
-  $("lesson-app").querySelector("[data-continue-after-report]").focus();
-}
-
-async function showHebrewUnlocks(container, corpus) {
-  const [index] = await Promise.all([hebrewRootsFor(corpus), loadAllWords().catch(() => null)]);
-  if (!container.isConnected || state.corpus !== corpus) return;
-  if (!index || !state.allWordsLoaded) {
-    container.textContent = "Root and base-word totals are unavailable right now.";
-    return;
-  }
-  const known = knownCanonicalLetters();
-  const unlockedRoots = Object.entries(index.roots).filter(([, root]) => {
-    const letters = Array.from(root.label).filter(char => /[א-ת]/u.test(char));
-    return letters.length && letters.every(char => known.has(canonicalCharacter(char)));
-  });
-  const unlockedLemmas = new Set(state.words.filter(word => word.lemma_id && isWordUnlocked(word))
-    .map(word => word.lemma_id));
-  const completed = practisedRoots();
-  const ready = unlockedRoots.filter(([id]) => !completed.has(id));
-  const firstRoot = ready.find(([, root]) => root.lemmas.length > 1) || ready[0] || unlockedRoots[0];
-  container.textContent = `You’ve unlocked ${countNoun(unlockedRoots.length, "root")} and ${countNoun(unlockedLemmas.size, "base word")} (lemmas).`;
-  if (firstRoot) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "lesson-primary-button secondary";
-    button.dataset.practiceRoot = firstRoot[0];
-    button.textContent = "Try a root lesson";
-    container.after(button);
-  }
+  $("lesson-app").querySelector("h2").focus({ preventScroll: true });
 }
