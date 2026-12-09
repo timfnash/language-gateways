@@ -8,3 +8,5 @@ __pycache__/
 *.dump
 *.sql.gz
 !site/data/word-morphology.db
+.venv/
+!.env.example
