@@ -4,6 +4,10 @@ Tim F Nash's letter-by-frequency reader for Biblical Greek, Biblical Hebrew and 
 https://lts.languagegateways.com/. This directory is the whole app; the repo also holds the unrelated
 *Flourishing in Diversity* course (root `CLAUDE.md`, `site/`, `supabase/`): ignore it here.
 
+**Shared rules:** `docs/DEVELOPMENT.md` is the working agreement that applies to everyone, whichever AI tool or
+person is working (Mohammad's tool reads `AGENTS.md`, which points to the same file). Read it first; this file adds
+Claude-specific notes.
+
 ## Hard rules
 
 - **`learn-the-script` is the production branch** (Railway deploys it once production is connected to the repo: see
